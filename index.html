@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#2a0a16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Tiro+Devanagari+Sanskrit&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#12060b; --maroon:#4a0d1c; --maroon2:#6e1427; --maroon3:#2a0812;
   --gold:#d9a84e; --gold2:#f3d38a; --gold3:#a8772c; --ivory:#f5ead2;
   --emerald:#0f6b4a; --ruby:#c8183a; --saffron:#e8892b; --indigo:#1a1040;
   --text:#f5ead2; --muted:#d8c49a;
-  --display:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --display:"Cinzel",Georgia,serif; --dev:"Tiro Devanagari Sanskrit","Noto Serif Devanagari","Kohinoor Devanagari","Nirmala UI",serif; --body:"Cormorant Garamond",Georgia,serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#12060b;color:var(--text);font-family:var(--body);font-size:18px;-webkit-tap-highlight-color:transparent}
@@ -109,6 +109,23 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
 #movelist .m.last{color:var(--gold2);font-weight:700}
 #movelist .empty{grid-column:1/-1;color:var(--muted);font-style:italic}
 .actions{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;padding:0 8px;flex-wrap:nowrap}
+#saga{position:fixed;left:50%;top:86px;transform:translateX(-50%) translateY(-8px) scale(.96);opacity:0;transition:.45s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:25;text-align:center;
+  padding:10px 34px 12px;min-width:300px;background:linear-gradient(180deg,rgba(246,224,170,.97),rgba(222,186,118,.97));color:#4a0d1c;border-radius:6px;
+  box-shadow:0 0 0 2px #8a5a1c,0 0 0 5px rgba(246,224,170,.4),0 14px 40px rgba(0,0,0,.5)}
+#saga::before,#saga::after{content:"";position:absolute;top:-4px;bottom:-4px;width:14px;border-radius:7px;background:linear-gradient(90deg,#6a3a10,#c08a3a,#6a3a10)}
+#saga::before{left:-10px}#saga::after{right:-10px}
+#saga.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+#saga .dev{font-family:var(--dev);font-size:22px;line-height:1.2;color:#7a1020}
+#saga .en{font-family:var(--body);font-style:italic;font-weight:700;font-size:18px}
+#tag{position:fixed;left:0;top:0;pointer-events:none;z-index:15;padding:6px 12px 7px;text-align:center;transform:translate(-50%,-100%);opacity:0;transition:opacity .2s;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(92,17,36,.95),rgba(34,8,18,.95));border:1px solid var(--gold);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#tag.show{opacity:1}
+#tag .dev{font-family:var(--dev);font-size:20px;color:var(--gold2);line-height:1.15}
+#tag .en{font-family:var(--display);font-size:12px;letter-spacing:.08em;color:var(--ivory)}
+#tag .role{font-size:13px;color:var(--muted)}
+.dev{font-family:var(--dev)}
+.title-dev{font-family:var(--dev);font-size:30px;color:var(--gold2);margin-top:2px;letter-spacing:.05em}
+.shloka{font-family:var(--dev);color:var(--gold2);font-size:19px;margin:0}
 #toast{position:fixed;left:50%;top:84px;transform:translateX(-50%) translateY(-10px);opacity:0;transition:.3s;padding:10px 20px;font-size:17px;pointer-events:none;z-index:30;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -147,6 +164,7 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
   #banner .t{font-size:14px}#banner .s{font-size:13px}
   .actions{bottom:12px}.actions .btn{padding:9px 11px;font-size:12px}
   #toast{top:132px;font-size:15px}
+  #saga{top:118px;min-width:0;width:calc(100% - 60px);padding:8px 16px 9px}#saga .dev{font-size:18px}#saga .en{font-size:15px}
 }
 @media (min-width:821px){ #btnMoves{display:none} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -184,6 +202,8 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
 
 <div id="modal" class="hidden"><div class="card panel" id="modalCard"></div></div>
 <div id="toast" class="panel"></div>
+<div id="saga" aria-live="polite"></div>
+<div id="tag"></div>
 
 <script type="importmap">
 {"imports":{
@@ -205,7 +225,8 @@ import { Chess } from 'chess.js';
 const CHESS_URL = 'https://cdn.jsdelivr.net/npm/chess.js@1.0.0/dist/esm/chess.js';
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const TEST = params.get('test');
+const TEST = params.get("test");
+const NORENDER = params.has("norender");
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
   get(k, d) { try { const v = localStorage.getItem('yuddha.' + k); return v == null ? d : v; } catch { return d; } },
@@ -223,10 +244,24 @@ const CAST = {
   w: { k: ['Rama', 'King · prince of Ayodhya, bearer of the Kodanda bow'], q: ['Hanuman', 'Queen · son of Vayu, wielder of the gada'], r: ['Gopuram', 'Rook · temple tower of Ayodhya'], b: ['Gaja', 'Bishop · royal elephant with howdah'], n: ['Ashva', 'Knight · war horse of the Raghu line'], p: ['Vanara', 'Pawn · monkey warrior of Kishkindha'] },
   b: { k: ['Ravana', 'King · ten-headed lord of Lanka'], q: ['Indrajit', 'Queen · Meghanada, wielder of the trident'], r: ['Lanka Fort', 'Rook · fire-lit tower of the golden city'], b: ['Gaja', 'Bishop · war elephant of Lanka'], n: ['Ashva', 'Knight · horned demon steed'], p: ['Rakshasa', 'Pawn · horned demon soldier'] },
 };
+const DEVN = { w: { k: 'राम', q: 'हनुमान', r: 'गोपुरम्', b: 'गज', n: 'अश्व', p: 'वानर' }, b: { k: 'रावण', q: 'इन्द्रजित्', r: 'लङ्का दुर्ग', b: 'गज', n: 'अश्व', p: 'राक्षस' } };
 const GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-const SUN_SVG = `<svg viewBox="0 0 100 100" class="__C__" aria-hidden="true"><defs><radialGradient id="sg__I__" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#e9b955"/><stop offset="1" stop-color="#9a6a24"/></radialGradient></defs><g fill="url(#sg__I__)">${Array.from({ length: 16 }, (_, i) => `<path d="M50 3 L54 22 L46 22Z" transform="rotate(${i * 22.5} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="24"/></g><circle cx="50" cy="50" r="17" fill="none" stroke="#7a1a2a" stroke-width="2"/><path d="M38 52 Q50 64 62 52" stroke="#7a1a2a" stroke-width="2.5" fill="none"/><circle cx="43" cy="45" r="2.4" fill="#7a1a2a"/><circle cx="57" cy="45" r="2.4" fill="#7a1a2a"/></svg>`;
-const LANKA_SVG = `<svg viewBox="0 0 100 100" class="__C__" aria-hidden="true"><defs><linearGradient id="lg__I__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#e2452f"/><stop offset="1" stop-color="#6a0a1c"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="#2a0812" stroke="#d9a84e" stroke-width="3"/><path d="M50 12 C60 30 74 36 70 58 C68 72 58 80 50 82 C42 80 32 72 30 58 C26 36 40 30 50 12Z" fill="url(#lg__I__)"/><path d="M50 40 L50 78 M38 46 Q38 60 50 62 Q62 60 62 46 M50 40 L46 48 L54 48Z" stroke="#ffe7a8" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const SUN_SVG = `<svg viewBox="0 0 100 100" class="__C__" aria-hidden="true"><defs><radialGradient id="sg__I__" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#e9b955"/><stop offset="1" stop-color="#9a6a24"/></radialGradient></defs>
+<circle cx="50" cy="50" r="46" fill="#2a0812" stroke="url(#sg__I__)" stroke-width="3"/>
+<g fill="url(#sg__I__)" opacity=".55">${Array.from({ length: 16 }, (_, i) => `<path d="M50 8 L53 20 L47 20Z" transform="rotate(${i * 22.5} 50 50)"/>`).join('')}</g>
+<circle cx="50" cy="50" r="22" fill="#e8892b" opacity=".35"/>
+<path d="M36 18 Q14 50 36 82" stroke="url(#sg__I__)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+<path d="M36 18 Q31 14 33 10 M36 82 Q31 86 33 90" stroke="url(#sg__I__)" stroke-width="3" fill="none" stroke-linecap="round"/>
+<line x1="36" y1="18" x2="36" y2="82" stroke="#ffe7a8" stroke-width="1.4"/>
+<line x1="26" y1="50" x2="80" y2="50" stroke="url(#sg__I__)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M88 50 L76 43 L78 50 L76 57Z" fill="#fff3c4"/>
+<path d="M30 50 L22 43 M30 50 L22 57 M35 50 L27 43 M35 50 L27 57" stroke="#e8892b" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const LANKA_SVG = `<svg viewBox="0 0 100 100" class="__C__" aria-hidden="true"><defs><linearGradient id="lg__I__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e2452f"/><stop offset="1" stop-color="#6a0a1c"/></linearGradient><linearGradient id="lt__I__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#b07a2a"/></linearGradient></defs>
+<circle cx="50" cy="50" r="46" fill="#2a0812" stroke="#d9a84e" stroke-width="3"/>
+<path d="M18 74 C20 52 30 48 28 30 C38 40 40 24 50 12 C60 24 62 40 72 30 C70 48 80 52 82 74Z" fill="url(#lg__I__)" opacity=".9"/>
+<g fill="url(#lt__I__)"><rect x="44" y="40" width="12" height="34"/><path d="M42 40 Q50 22 58 40Z"/><rect x="30" y="52" width="9" height="22"/><path d="M28.5 52 Q34.5 40 40.5 52Z"/><rect x="61" y="52" width="9" height="22"/><path d="M59.5 52 Q65.5 40 71.5 52Z"/><rect x="22" y="74" width="56" height="5" rx="1"/></g>
+<g fill="#6a0a1c"><rect x="48" y="50" width="4" height="7" rx="2"/><rect x="33" y="60" width="3" height="5" rx="1.5"/><rect x="64" y="60" width="3" height="5" rx="1.5"/></g></svg>`;
 let svgId = 0;
 const emblem = (c, cls) => (c === 'w' ? SUN_SVG : LANKA_SVG).replaceAll('__C__', cls).replaceAll('__I__', String(++svgId));
 
@@ -263,7 +298,7 @@ scene.environment = (() => {
   es.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
   return t;
 })();
-scene.fog = new THREE.FogExp2(0x241020, 0.022);
+scene.fog = new THREE.FogExp2(0x2a1226, 0.0095);
 
 const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 400);
 camera.position.set(0, 10.5, 10);
@@ -985,32 +1020,49 @@ for (let f = 0; f < 8; f++) for (let r = 0; r < 8; r++) {
   m.userData = { sq, square: true, light };
   boardRoot.add(m); squares[sq] = m;
 }
-// carved frame
-const frameTex = canvasTex(2048, 256, (g, w, h) => {
-  g.scale(2, 2); w /= 2; h /= 2;
-  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3a0a16'); gr.addColorStop(0.5, '#5a1222'); gr.addColorStop(1, '#3a0a16');
-  g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#d9a84e'; g.lineWidth = 3; g.strokeRect(6, 6, w - 12, h - 12);
-  g.lineWidth = 1.5; g.strokeRect(14, 14, w - 28, h - 28);
-  g.fillStyle = '#d9a84e'; g.strokeStyle = '#e9c070'; g.lineWidth = 2;
-  for (let i = 0; i < 16; i++) {
-    const cx = (i + 0.5) * (w / 16), cy = h / 2;
-    for (let p = 0; p < 8; p++) { g.save(); g.translate(cx, cy); g.rotate((p / 8) * Math.PI * 2); g.beginPath(); g.ellipse(0, -14, 5, 13, 0, 0, Math.PI * 2); g.globalAlpha = 0.85; g.fill(); g.restore(); }
-    g.globalAlpha = 1; g.fillStyle = '#1a6a4a'; g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); g.fillStyle = '#d9a84e';
-    g.beginPath(); g.moveTo(cx + 32, cy - 10); g.lineTo(cx + 36, cy); g.lineTo(cx + 32, cy + 10); g.lineTo(cx + 28, cy); g.closePath(); g.fill();
-  }
-});
-const FW = 0.75, FI = 4.0;
-function frameStrip(w, d, x, z, rot) {
-  const t = frameTex.clone(); t.needsUpdate = true;
-  t.center.set(0.5, 0.5); t.rotation = rot ? Math.PI / 2 : 0;
-  const mat = new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3, metalness: 0.1, envMapIntensity: 0.5 });
-  const m = box(w, 0.2, d, mat, x, -0.01, z); m.receiveShadow = true; m.castShadow = true; boardRoot.add(m);
+// carved frame, inscribed in Devanagari
+function stripTex(text) {
+  return canvasTex(2048, 256, (g, w, h) => {
+    g.scale(2, 2); w /= 2; h /= 2;
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3a0a16'); gr.addColorStop(0.5, '#5a1222'); gr.addColorStop(1, '#3a0a16');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#d9a84e'; g.lineWidth = 3; g.strokeRect(6, 6, w - 12, h - 12);
+    g.lineWidth = 1.5; g.strokeRect(14, 14, w - 28, h - 28);
+    // band of small lotuses near the board edge (top of the texture)
+    g.fillStyle = '#d9a84e';
+    for (let i = 0; i < 40; i++) { const cx = (i + 0.5) * (w / 40), cy = 30; for (let p = 0; p < 6; p++) { g.save(); g.translate(cx, cy); g.rotate((p / 6) * Math.PI * 2); g.beginPath(); g.ellipse(0, -5, 2, 5, 0, 0, Math.PI * 2); g.globalAlpha = 0.8; g.fill(); g.restore(); } }
+    g.globalAlpha = 1;
+    g.font = `400 46px ${DEV}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 4;
+    const grd = g.createLinearGradient(0, 60, 0, 110); grd.addColorStop(0, '#fff0b8'); grd.addColorStop(1, '#d9a84e'); g.fillStyle = grd;
+    g.fillText(text, w / 2, 84);
+    g.shadowBlur = 0; g.fillStyle = '#d9a84e';
+    for (const x of [40, w - 40]) { g.beginPath(); g.moveTo(x, 70); g.lineTo(x + 9, 84); g.lineTo(x, 98); g.lineTo(x - 9, 84); g.closePath(); g.fill(); }
+  });
 }
-frameStrip(FI * 2 + FW * 2, FW, 0, FI + FW / 2, false);
-frameStrip(FI * 2 + FW * 2, FW, 0, -FI - FW / 2, false);
-frameStrip(FW, FI * 2, FI + FW / 2, 0, true);
-frameStrip(FW, FI * 2, -FI - FW / 2, 0, true);
+const FW = 0.75, FI = 4.0;
+const DEV = '"Tiro Devanagari Sanskrit", "Noto Serif Devanagari", "Kohinoor Devanagari", "Nirmala UI", serif';
+const frameMats = [];
+function frameStrip(w, d, x, z, rotY) {
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0x5a1222, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3, metalness: 0.1, envMapIntensity: 0.5 });
+  const m = box(w, 0.2, d, mat, x, -0.01, z); m.receiveShadow = true; m.castShadow = true; boardRoot.add(m);
+  frameMats.push([mat, rotY]);
+}
+frameStrip(FI * 2 + FW * 2, FW, 0, FI + FW / 2, 'near');
+frameStrip(FI * 2 + FW * 2, FW, 0, -FI - FW / 2, 'far');
+frameStrip(FW, FI * 2, FI + FW / 2, 0, 'right');
+frameStrip(FW, FI * 2, -FI - FW / 2, 0, 'left');
+function buildFrame() {
+  const TEXT = { near: '॥ श्री राम जय राम जय जय राम ॥', far: '॥ स्वर्णमयी लङ्का · दशग्रीव रावण ॥', right: '॥ रामायण ॥', left: '॥ युद्धकाण्ड ॥' };
+  for (const [mat, side] of frameMats) {
+    const t = stripTex(TEXT[side]);
+    t.center.set(0.5, 0.5);
+    // the box top maps u along x and v along z; turn each strip so its text reads from outside the board
+    t.rotation = { near: 0, far: Math.PI, right: Math.PI / 2, left: -Math.PI / 2 }[side];
+    if (side === 'right' || side === 'left') t.repeat.set(1, 1);
+    mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true;
+  }
+}
 // gold beading
 for (const [w, d, x, z] of [[8.06, 0.04, 0, 4.01], [8.06, 0.04, 0, -4.01], [0.04, 8.06, 4.01, 0], [0.04, 8.06, -4.01, 0],
   [9.56, 0.05, 0, 4.76], [9.56, 0.05, 0, -4.76], [0.05, 9.56, 4.76, 0], [0.05, 9.56, -4.76, 0]]) {
@@ -1024,10 +1076,10 @@ for (const [x, z] of [[4.375, 4.375], [-4.375, 4.375], [4.375, -4.375], [-4.375,
 function labelTex(txt) {
   return canvasTex(256, 256, (g, w, h) => { g.scale(2, 2); w /= 2; h /= 2; g.font = '700 84px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f3d38a'; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 6; g.fillText(txt, w / 2, h / 2 + 4); });
 }
-const labelGeo = new THREE.PlaneGeometry(0.34, 0.34);
+const labelGeo = new THREE.PlaneGeometry(0.24, 0.24);
 function addLabels() {
   for (let i = 0; i < 8; i++) {
-    for (const [txt, x, z, rz] of [[FILES[i], i - 3.5, 4.38, 0], [FILES[i], i - 3.5, -4.38, Math.PI], [String(i + 1), -4.38, 3.5 - i, 0], [String(i + 1), 4.38, 3.5 - i, Math.PI]]) {
+    for (const [txt, x, z, rz] of [[FILES[i], i - 3.5, 4.15, 0], [FILES[i], i - 3.5, -4.15, Math.PI], [String(i + 1), -4.15, 3.5 - i, 0], [String(i + 1), 4.15, 3.5 - i, Math.PI]]) {
       const m = new THREE.Mesh(labelGeo, new THREE.MeshBasicMaterial({ map: labelTex(txt), transparent: true, depthWrite: false, opacity: 0.9 }));
       m.rotation.set(-Math.PI / 2, 0, rz); m.position.set(x, 0.093, z); m.renderOrder = 2; boardRoot.add(m);
     }
@@ -1065,8 +1117,7 @@ function addLabels() {
   const dais = new THREE.Mesh(new THREE.CylinderGeometry(11, 11.4, 0.35, 96), [new THREE.MeshStandardMaterial({ color: 0x3a0d1c, roughness: 0.6, metalness: 0.2 }), new THREE.MeshStandardMaterial({ map: mandala, roughness: 0.62, envMapIntensity: 0.3 }), MAT.gold]);
   dais.position.y = -0.95; dais.receiveShadow = true; scene.add(dais);
   scene.add(torus(11.02, 0.06, MAT.gold, 0, -0.78, 0));
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(120, 64), new THREE.MeshStandardMaterial({ color: 0x160810, roughness: 0.75, metalness: 0, envMapIntensity: 0.2 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -1.12; floor.receiveShadow = true; scene.add(floor);
+
 }
 
 /* ---------- palace: pillars, lamps, garlands ---------- */
@@ -1126,6 +1177,112 @@ const pc = new THREE.Color();
 for (let i = 0; i < PETALS; i++) { pc.set([0xff9a2a, 0xffc040, 0xd8202a, 0xff6a8a][i % 4]); petals.setColorAt(i, pc); }
 scene.add(petals);
 const dummy = new THREE.Object3D();
+const lankaFires = [], banners = [];
+
+/* =====================================================================
+   THE WORLD OF THE YUDDHA KANDA: the sea, Ram Setu, and golden Lanka
+   ===================================================================== */
+// stone pavilion on the shore
+{
+  const stone = new THREE.MeshStandardMaterial({ color: 0x2a1018, roughness: 0.7, metalness: 0.1 });
+  const plat = new THREE.Mesh(new THREE.CylinderGeometry(20, 20.6, 0.9, 96), stone);
+  plat.position.y = -1.57; plat.receiveShadow = true; scene.add(plat);
+  scene.add(torus(20.02, 0.08, MAT.gold, 0, -1.13, 0));
+  for (let i = 0; i < 48; i++) { const a = (i / 48) * TAU; scene.add(sph(0.13, MAT.gold, Math.cos(a) * 20.1, -1.05, Math.sin(a) * 20.1)); }
+}
+// the sea between Kishkindha and Lanka
+const waterNormal = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = 'rgb(128,128,255)'; g.fillRect(0, 0, 512, 512);
+  const r = rng(21);
+  for (let i = 0; i < 1400; i++) {
+    const x = r() * 512, y = r() * 512, w = 6 + r() * 26, h = 2 + r() * 5, nx = 128 + (r() - 0.5) * 90, ny = 128 + (r() - 0.5) * 90;
+    g.fillStyle = `rgba(${nx | 0},${ny | 0},255,0.35)`; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, TAU); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(40, 40); return t;
+})();
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshPhysicalMaterial({ color: 0x1c0f30, roughness: 0.12, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05, normalMap: waterNormal, normalScale: new THREE.Vector2(0.6, 0.6) }));
+sea.rotation.x = -Math.PI / 2; sea.position.y = -1.75; scene.add(sea);
+
+// golden Lanka on its island, far across the water behind Ravana's army
+const lanka = new THREE.Group(); scene.add(lanka);
+{
+  const goldCity = new THREE.MeshStandardMaterial({ color: 0xd9a443, metalness: 0.85, roughness: 0.3, emissive: 0x4a2a08, emissiveIntensity: 0.9 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0xf0c060, metalness: 0.9, roughness: 0.25, emissive: 0x6a3a08, emissiveIntensity: 1 });
+  const winMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 1.4, 0.4) });
+  const rock = new THREE.MeshStandardMaterial({ color: 0x2a1520, roughness: 0.95, flatShading: true });
+  const isl = new THREE.Mesh(new THREE.ConeGeometry(48, 16, 40, 4), rock);
+  const ip = isl.geometry.attributes.position, ir = rng(31);
+  for (let i = 0; i < ip.count; i++) { const y = ip.getY(i); if (y > -7.9 && y < 7.9) { const k = 1 + (ir() - 0.5) * 0.18; ip.setX(i, ip.getX(i) * k); ip.setZ(i, ip.getZ(i) * k); ip.setY(i, y + (ir() - 0.5) * 1.2); } }
+  isl.geometry.computeVertexNormals();
+  isl.scale.set(1, 0.55, 0.6); isl.position.set(0, -4, 0); lanka.add(isl);
+  const r = rng(77), wins = [];
+  const tower = (x, z, h, w) => {
+    const y0 = 0.4 + Math.max(0, 3.6 - Math.hypot(x, z * 1.6) * 0.11);
+    const body = lathe([[0, 0], [w, 0], [w * 0.92, h * 0.5], [w * 0.8, h * 0.85], [w * 0.95, h * 0.9], [w * 0.9, h], [0, h]], goldCity, 10, false);
+    body.position.set(x, y0, z); lanka.add(body);
+    const dome = lathe([[0, 0], [w * 0.95, 0], [w * 1.0, w * 0.6], [w * 0.6, w * 1.3], [w * 0.15, w * 1.9], [0, w * 2.4]], roofMat, 12);
+    dome.position.set(x, y0 + h, z); lanka.add(dome);
+    for (let k = 0; k < Math.floor(h / 1.4); k++) for (let f = 0; f < 4; f++) { if (r() < 0.35) continue; const a = f * Math.PI / 2 + r() * 0.3; wins.push([x + Math.sin(a) * w * 0.9, y0 + 0.8 + k * 1.4, z + Math.cos(a) * w * 0.9, a]); }
+  };
+  tower(0, 0, 15, 2.6);
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU; tower(Math.cos(a) * 5.5, Math.sin(a) * 4, 10 + r() * 2, 1.4); }
+  for (let i = 0; i < 46; i++) { const a = r() * TAU, d = 9 + r() * 30; tower(Math.cos(a) * d, Math.sin(a) * d * 0.45, 2.5 + r() * 7 * (1 - d / 45), 0.6 + r() * 0.9); }
+  const wg = new THREE.BoxGeometry(0.35, 0.6, 0.1), im = new THREE.InstancedMesh(wg, winMat, wins.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+  wins.forEach(([x, y, z, a], i) => { q.setFromAxisAngle(V3(0, 1, 0), a); m4.compose(V3(x, y, z), q, V3(1, 1, 1)); im.setMatrixAt(i, m4); });
+  lanka.add(im);
+  // fires of the burning city (Lanka Dahan)
+  for (let i = 0; i < 14; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff6a20, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55, fog: false }));
+    const a = r() * TAU, d = r() * 30; s.position.set(Math.cos(a) * d, 2 + r() * 6, Math.sin(a) * d * 0.45); s.scale.setScalar(6 + r() * 10);
+    s.userData.seed = r() * 10; lanka.add(s); lankaFires.push(s);
+  }
+}
+lanka.position.set(0, -1.75, -95); lanka.scale.setScalar(1.15);
+
+// Ram Setu: floating stones, each inscribed with "राम", leading from the pavilion across the sea
+const setu = [];
+const setuStones = (() => {
+  const geo = new THREE.DodecahedronGeometry(0.7, 0); geo.scale(1.2, 0.45, 0.9);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x8a7866, roughness: 0.9, flatShading: true });
+  const N = 70, im = new THREE.InstancedMesh(geo, mat, N);
+  const nameTex = canvasTex(256, 128, (g, w, h) => { g.font = `700 92px ${DEV}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffd77a'; g.shadowColor = '#ff9a20'; g.shadowBlur = 18; g.fillText('राम', w / 2, h / 2 + 6); });
+  const lm = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.1, 0.55), new THREE.MeshBasicMaterial({ map: nameTex, color: new THREE.Color(2.2, 1.7, 1), transparent: true, depthWrite: false }), N);
+  const r = rng(5);
+  for (let i = 0; i < N; i++) {
+    const t = i / N, z = 21 + i * 1.55, x = Math.sin(t * 3) * 3 + (r() - 0.5) * 0.5;
+    setu.push({ x, z, rot: (r() - 0.5) * 0.6, seed: r() * 10 });
+  }
+  scene.add(im, lm);
+  return { im, lm, nameTex };
+})();
+const _m4 = new THREE.Matrix4(), _qq = new THREE.Quaternion(), _e = new THREE.Euler();
+function updateSetu(time) {
+  setu.forEach((s, i) => {
+    const y = -1.6 + Math.sin(time * 0.8 + s.seed) * 0.08;
+    _e.set(Math.sin(time * 0.6 + s.seed) * 0.05, s.rot, Math.cos(time * 0.7 + s.seed) * 0.05); _qq.setFromEuler(_e);
+    _m4.compose(V3(s.x, y, s.z), _qq, V3(1, 1, 1)); setuStones.im.setMatrixAt(i, _m4);
+    _e.set(-Math.PI / 2, 0, s.rot + Math.PI); _qq.setFromEuler(_e);
+    _m4.compose(V3(s.x, y + 0.33, s.z), _qq, V3(1, 1, 1)); setuStones.lm.setMatrixAt(i, _m4);
+  });
+  setuStones.im.instanceMatrix.needsUpdate = true; setuStones.lm.instanceMatrix.needsUpdate = true;
+}
+// saffron banners of the Vanara army on the Ayodhya side, crimson banners of Lanka on the other
+function banner(x, z, col, emblemTxt) {
+  const g = new THREE.Group();
+  g.add(cyl(0.05, 0.07, 6, MAT.gold, 0, 3, 0, 12));
+  g.add(sph(0.14, MAT.gold, 0, 6.1, 0));
+  const tex = canvasTex(256, 512, (c, w, h) => {
+    c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); c.lineTo(w, h * 0.85); c.lineTo(w / 2, h); c.lineTo(0, h * 0.85); c.closePath(); c.fill();
+    c.strokeStyle = '#f3d38a'; c.lineWidth = 10; c.stroke();
+    c.font = `700 ${emblemTxt.length > 3 ? 74 : 104}px ${DEV}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#ffe7a8"; c.fillText(emblemTxt, w / 2, h * 0.42);
+  });
+  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.2, 8, 8), new THREE.MeshStandardMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, roughness: 0.8, alphaTest: 0.5 }));
+  cloth.position.set(0, 4.7, 0); cloth.userData.base = cloth.geometry.attributes.position.array.slice();
+  g.add(cloth); g.position.set(x, -1.12, z); g.lookAt(0, -1.12, 0); scene.add(g); banners.push(cloth);
+}
+for (const s of [-1, 1]) { banner(s * 9.5, 9, '#d8701a', 'राम'); banner(s * 9.5, -9, '#8a0f24', 'लङ्का'); }
+
 
 /* ---------- markers ---------- */
 const markerMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.6, 0.6), transparent: true, opacity: 0.85, depthWrite: false });
@@ -1348,6 +1505,79 @@ function burst(pos, color, big) {
   }).then(() => { parts.forEach((p) => scene.remove(p)); mat.dispose(); });
 }
 
+
+/* =====================================================================
+   THE STORY: captions, Hanuman's fire, Rama's arrows
+   ===================================================================== */
+let sagaT;
+function saga(dev, text) {
+  const el = $('saga'); if (!el) return;
+  el.innerHTML = `<div class="dev">${esc(dev)}</div><div class="en">${esc(text)}</div>`;
+  el.classList.add('show'); clearTimeout(sagaT); sagaT = setTimeout(() => el.classList.remove('show'), 3200);
+}
+const CAPTURE_LINES = {
+  w: {
+    q: ['लङ्का दहन', 'Hanuman sets Lanka ablaze!'],
+    k: ['कोदण्ड', "Rama's arrow finds its mark"],
+    p: ['वानर सेना', 'The Vanara army surges forward'],
+    n: ['अश्व', 'The horses of Ayodhya trample the foe'],
+    b: ['गज', 'The royal elephant crushes the enemy line'],
+    r: ['गोपुरम्', 'The temple tower stands firm and strikes'],
+  },
+  b: {
+    q: ['नागपाश', "Indrajit's serpent-arrows bind the foe"],
+    k: ['चन्द्रहास', "Ravana's moon-sword Chandrahas strikes"],
+    p: ['राक्षस', 'The Rakshasa horde attacks'],
+    n: ['अश्व', 'The demon steeds of Lanka charge'],
+    b: ['गज', 'The war elephants of Lanka break through'],
+    r: ['लङ्का दुर्ग', 'Fire rains from the towers of Lanka'],
+  },
+};
+function storyFor(mv) {
+  const them = mv.color === 'w' ? 'b' : 'w';
+  if (mv.captured === 'q') return them === 'b' ? ['इन्द्रजित् वध', 'Indrajit has fallen, as Lakshmana once slew him'] : ['हनुमान', 'Hanuman is struck down! The Vanaras cry out'];
+  if (mv.promotion) return mv.color === 'w' ? ['रामकृपा', `A Vanara rises as ${CAST.w[mv.promotion][0]}, blessed by Rama`] : ['वरदान', `A Rakshasa gains Ravana's boon and becomes ${CAST.b[mv.promotion][0]}`];
+  if (game.inCheck()) return mv.color === 'w' ? ['रावण', 'Rama draws the Kodanda: Ravana is in check!'] : ['दशानन', "Ravana's ten heads roar: Rama is in check!"];
+  if (mv.captured) return CAPTURE_LINES[mv.color][mv.piece];
+  if (mv.flags.includes('k') || mv.flags.includes('q')) return mv.color === 'w' ? ['अयोध्या', 'Rama withdraws behind the Gopuram'] : ['लङ्का', 'Ravana retreats into his golden fortress'];
+  return null;
+}
+/* Hanuman's burning tail: flames leap from the captured square */
+function fireBurst(pos) {
+  const parts = [];
+  for (let i = 0; i < 26; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: i % 3 ? 0xff7a20 : 0xffd060, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    s.position.set(pos.x + (Math.random() - 0.5) * 0.5, pos.y + 0.1, pos.z + (Math.random() - 0.5) * 0.5);
+    s.userData.v = V3((Math.random() - 0.5) * 0.6, 1.2 + Math.random() * 1.6, (Math.random() - 0.5) * 0.6);
+    s.userData.d = Math.random() * 0.3; scene.add(s); parts.push(s);
+  }
+  const L = new THREE.PointLight(0xff7a20, 14, 5, 2); L.position.set(pos.x, pos.y + 0.8, pos.z); scene.add(L);
+  tween(1.5, (k) => {
+    for (const s of parts) { const kk = Math.max(0, k - s.userData.d); s.position.addScaledVector(s.userData.v, 0.016); s.scale.setScalar(0.3 + kk * 1.2); s.material.opacity = Math.max(0, 1 - kk * 1.3); }
+    L.intensity = 14 * (1 - k);
+  }).then(() => { parts.forEach((s) => { scene.remove(s); s.material.dispose(); }); scene.remove(L); });
+}
+/* a divine arrow streaks to the king in check */
+const arrowProto = (() => {
+  const g = new THREE.Group();
+  const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.2, 0.8) });
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.9, 8), glow); shaft.rotation.x = Math.PI / 2; g.add(shaft);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 10), glow); tip.rotation.x = Math.PI / 2; tip.position.z = 0.52; g.add(tip);
+  for (let i = 0; i < 3; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.16), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.5, 0.9, 0.3), side: THREE.DoubleSide })); f.rotation.set(Math.PI / 2, (i / 3) * Math.PI, 0); f.position.z = -0.4; g.add(f); }
+  const trail = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffb040, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); trail.scale.set(0.9, 0.9, 1); trail.position.z = -0.3; g.add(trail);
+  return g;
+})();
+function shootArrow(fromPos, toPos, color) {
+  const a = arrowProto.clone(true);
+  if (color === 'b') a.traverse((o) => { if (o.material && o.material.color) { o.material = o.material.clone(); o.material.color.setRGB(3, 0.4, 0.3); } });
+  const p0 = fromPos.clone().add(V3(0, 1.1, 0)), p2 = toPos.clone().add(V3(0, 0.9, 0)), p1 = p0.clone().lerp(p2, 0.5).add(V3(0, 1.4, 0));
+  const pt = new THREE.Vector3(), nx = new THREE.Vector3();
+  const bez = (t, out) => out.set(0, 0, 0).addScaledVector(p0, (1 - t) ** 2).addScaledVector(p1, 2 * (1 - t) * t).addScaledVector(p2, t * t);
+  scene.add(a); sfx.arrow();
+  return tween(0.6, (k) => { const e = easeOutCubic(k) * 0.98 + k * 0.02; bez(e, pt); bez(Math.min(1, e + 0.02), nx); a.position.copy(pt); a.lookAt(nx); })
+    .then(() => { scene.remove(a); burst(toPos, color === 'w' ? 'w' : 'b'); ripple(toPos, color === 'w' ? 'gold' : 'red', 0.9); });
+}
+
 /* ---------- highlights ---------- */
 let selected = null, legal = [];
 const HL = { sel: new THREE.Color(0x8a6a10), last: new THREE.Color(0x6a3006), none: new THREE.Color(0x000000) };
@@ -1405,6 +1635,20 @@ const sfx = {
   victory() { [523, 659, 784, 1046].forEach((f, i) => { tone(f, 1.4, 'sine', 0.07, i * 0.18); tone(f * 2.76, 0.8, 'sine', 0.015, i * 0.18); }); },
   defeat() { [392, 349, 311, 262].forEach((f, i) => tone(f, 1.0, 'triangle', 0.06, i * 0.22)); },
   click() { tone(880, 0.06, 'triangle', 0.04); },
+  // the shankha (conch) that opened the battle
+  conch() {
+    const a = ac(); if (!a || !soundOn) return; const t0 = a.currentTime;
+    const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(500, t0); f.frequency.linearRampToValueAtTime(1600, t0 + 0.5); f.frequency.linearRampToValueAtTime(900, t0 + 2.2); f.Q.value = 3;
+    const g = a.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.35); g.gain.setValueAtTime(0.09, t0 + 1.6); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+    f.connect(g).connect(a.destination);
+    for (const [fr, type, v] of [[233, 'sawtooth', 0.6], [466, 'triangle', 0.35], [699, 'sine', 0.15]]) {
+      const o = a.createOscillator(), og = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+      o.type = type; o.frequency.setValueAtTime(fr * 0.94, t0); o.frequency.linearRampToValueAtTime(fr, t0 + 0.4); og.gain.value = v;
+      lfo.frequency.value = 5.2; lg.gain.value = fr * 0.006; lfo.connect(lg).connect(o.frequency);
+      o.connect(og).connect(f); o.start(t0); o.stop(t0 + 2.5); lfo.start(t0); lfo.stop(t0 + 2.5);
+    }
+  },
+  arrow() { noise(0.35, 0.25, 2500); tone(1400, 0.3, 'sine', 0.03); },
 };
 
 /* =====================================================================
@@ -1546,10 +1790,10 @@ function startGame(mode, opts = {}) {
   S.view = mode === 'local' ? 'w' : myColor();
   rebuildPieces();
   showScreen('game');
-  flyCamera(S.view);
+  flyCamera(S.view, !opts.quiet || opts.intro);
   updateHUD();
   closeModal();
-  if (!opts.quiet) sfx.bell();
+  if (!opts.quiet) { sfx.conch(); setTimeout(() => S.screen === 'game' && !game.history().length && saga('युद्ध आरम्भ', 'The armies gather on the shores of Lanka. Let the battle begin!'), 600); }
   if (mode === 'bot' && game.turn() !== S.human) setTimeout(botTurn, 900);
 }
 
@@ -1569,7 +1813,13 @@ async function playMove(input, fromRemote = false) {
   await animateMove(mv);
   if (myGen !== gen) return mv;
   refreshHighlights();
-  if (game.inCheck() && !result) sfx.check();
+  if (game.inCheck() && !result) {
+    sfx.check();
+    const k = pieceAt[findKing(game.turn())], att = pieceAt[mv.to];
+    if (k && att) shootArrow(att.position, k.position, mv.color);
+  }
+  if (mv.captured && mv.color === 'w' && mv.piece === 'q') fireBurst(sqPos(mv.to));
+  const st = storyFor(mv); if (st && !result) saga(st[0], st[1]);
   updateHUD();
   if (result) setTimeout(() => { if (myGen === gen) endGame(result); }, 450);
   else if (S.mode === 'bot' && game.turn() !== S.human) botTurn();
@@ -1680,13 +1930,28 @@ canvas.addEventListener('pointerup', (e) => {
   if (moved > 8 || S.screen !== 'game') return;
   onSquare(pickSquare(e));
 });
-let hoverT = 0, hoverSq = null;
+let hoverT = 0, hoverSq = null, tagSq = null;
+const _tp = new THREE.Vector3();
+function updateTag() {
+  const el = $('tag');
+  const sq = S.screen === 'game' ? tagSq || selected : null;
+  const m = sq && pieceAt[sq];
+  if (!m) { el.classList.remove('show'); return; }
+  const { color, type } = m.userData;
+  if (el.dataset.k !== color + type) {
+    el.dataset.k = color + type;
+    el.innerHTML = `<div class="dev">${DEVN[color][type]}</div><div class="en">${CAST[color][type][0].toUpperCase()}</div><div class="role">${CAST[color][type][1].split(' · ')[1]}</div>`;
+  }
+  _tp.copy(m.position); _tp.y += type === 'k' ? 1.95 : type === 'q' ? 1.7 : 1.25; _tp.project(camera);
+  el.style.left = ((_tp.x + 1) / 2) * innerWidth + 'px'; el.style.top = ((1 - _tp.y) / 2) * innerHeight + 'px';
+  el.classList.toggle('show', _tp.z < 1);
+}
 canvas.addEventListener('pointermove', (e) => {
   if (S.screen !== 'game' || e.pointerType !== 'mouse') return;
   const now = performance.now(); if (now - hoverT < 50) return; hoverT = now;
   const sq = pickSquare(e);
   let ok = false;
-  hoverSq = null;
+  hoverSq = null; tagSq = sq && game.get(sq) ? sq : null;
   if (sq && canAct()) { const p = game.get(sq); const own = p && p.color === game.turn(); ok = own || legal.some((m) => m.to === sq); if (own) hoverSq = sq; }
   canvas.style.cursor = ok ? 'pointer' : 'default';
 });
@@ -1729,7 +1994,7 @@ addEventListener('keydown', (e) => {
    CAMERA
    ===================================================================== */
 let camFly = null, attract = true, attractA = 0.6;
-function flyCamera(color) {
+function flyCamera(color, intro = false) {
   attract = false;
   const z = color === 'w' ? 1 : -1;
   const aspect = innerWidth / innerHeight, narrow = aspect < 1;
@@ -1740,7 +2005,11 @@ function flyCamera(color) {
     const d = 5.3 / Math.tan(hf), el = 1.0;
     to = V3(0, d * Math.sin(el), d * Math.cos(el) * z);
   }
-  camFly = { from: camera.position.clone(), to, t: 0, fromT: controls.target.clone(), toT: V3(0, 0, narrow ? 0.4 * z : 0.5 * z) };
+  if (intro && !reduced) {
+    // opening shot: low over the sea, looking at the enemy's home (Lanka for Ayodhya, Ram Setu for Lanka)
+    camera.position.set(5 * z, 1.0, 15 * z); controls.target.set(0, z > 0 ? 4 : 0, z > 0 ? -70 : 60);
+  }
+  camFly = { from: camera.position.clone(), to, t: 0, fromT: controls.target.clone(), toT: V3(0, 0, narrow ? 0.4 * z : 0.5 * z), dur: intro && !reduced ? 4.2 : 1.3, hold: intro && !reduced ? 0.35 : 0 };
   controls.enabled = false;
 }
 function flip() { S.view = S.view === 'w' ? 'b' : 'w'; flyCamera(S.view); updateHUD(); sfx.click(); }
@@ -1792,7 +2061,7 @@ function updateHUD() {
     t = `Room ${S.online.code}`; s = 'Waiting for your opponent…';
   } else {
     const who = turn === 'w' ? 'Ayodhya' : 'Lanka';
-    if (S.mode === 'local') t = `${who} to move`;
+    if (S.mode === 'local') t = turn === 'w' ? "Rama's army to move" : "Ravana's army to move";
     else t = turn === myColor() ? 'Your move' : `${(S.names[turn] || who).split(' ·')[0]} to move`;
     s = game.inCheck() ? `${turn === 'w' ? 'Rama' : 'Ravana'} is in check!` : S.botThinking ? `${S.names[turn].split(' ·')[0]} is thinking…` : online && S.online && !S.online.peer ? 'Opponent disconnected, waiting for them to return…' : `${ARMY[turn]}`;
   }
@@ -1842,9 +2111,12 @@ function renderMenu(view) {
   if (view === 'home') {
     c.innerHTML = `${emblem('w', 'emblem')}
       <h1 class="title gold-text">YUDDHA</h1>
+      <div class="title-dev">युद्ध</div>
       <div class="subtitle">The Chess of the Ramayana</div>
       <div class="divider">✦</div>
-      <p class="verse">Lead Rama's Vanara Sena or Ravana's Rakshasa host across the battlefield of Lanka.</p>
+      <p class="shloka">रामो विग्रहवान् धर्मः</p>
+      <p class="verse" style="margin-top:2px">"Rama is dharma embodied." (Valmiki Ramayana)</p>
+      <p class="verse">Cross Ram Setu with the Vanara Sena, or defend golden Lanka with Ravana's Rakshasa host.</p>
       ${nameField()}
       <div class="modes">
         <button class="mode" id="goBot"><span class="ic">♞</span><span><b>Battle a Bot</b><span>Three bots, from the student to the great charioteer</span></span></button>
@@ -1894,7 +2166,7 @@ function renderMenu(view) {
   }
 }
 function showLegend() {
-  const row = (t) => `<div class="g"><span class="cap-w">${GLYPH[t]}</span></div><div><b>${CAST.w[t][0]}</b><span>${CAST.w[t][1]}</span></div><div><b>${CAST.b[t][0]}</b><span>${CAST.b[t][1]}</span></div>`;
+  const row = (t) => `<div class="g"><span class="cap-w">${GLYPH[t]}</span></div><div><b>${CAST.w[t][0]} <span class="dev" style="display:inline;color:var(--gold2)">${DEVN.w[t]}</span></b><span>${CAST.w[t][1]}</span></div><div><b>${CAST.b[t][0]} <span class="dev" style="display:inline;color:var(--gold2)">${DEVN.b[t]}</span></b><span>${CAST.b[t][1]}</span></div>`;
   openModal(`<div class="result-title gold-text" style="font-size:28px">Who's who</div>
     <p class="note">Ayodhya (ivory and gold) always moves first. Lanka plays in obsidian and gold.</p>
     <div class="legend"><div class="h"></div><div class="h">AYODHYA</div><div class="h">LANKA</div>${['k', 'q', 'r', 'b', 'n', 'p'].map(row).join('')}</div>
@@ -2141,15 +2413,15 @@ function frame() {
     camera.position.set(Math.sin(attractA) * 15, 7.5 + Math.sin(time * 0.2) * 0.8, Math.cos(attractA) * 15);
     camera.lookAt(0, 0.3, 0);
   } else if (camFly) {
-    camFly.t = Math.min(1, camFly.t + dt / (reduced ? 0.2 : 1.3));
-    const e = ease(camFly.t);
+    camFly.t = Math.min(1, camFly.t + dt / (reduced ? 0.2 : camFly.dur));
+    const e = ease(Math.max(0, (camFly.t - camFly.hold) / (1 - camFly.hold)));
     // swing around the board instead of cutting through it
     const a0 = Math.atan2(camFly.from.x, camFly.from.z), a1 = Math.atan2(camFly.to.x, camFly.to.z);
     let da = a1 - a0; while (da > Math.PI) da -= Math.PI * 2; while (da < -Math.PI) da += Math.PI * 2;
     const r0 = Math.hypot(camFly.from.x, camFly.from.z), r1 = Math.hypot(camFly.to.x, camFly.to.z);
     const a = a0 + da * e, r = r0 + (r1 - r0) * e;
     camera.position.set(Math.sin(a) * r, camFly.from.y + (camFly.to.y - camFly.from.y) * e, Math.cos(a) * r);
-    controls.target.lerpVectors(camFly.fromT, camFly.toT, e);
+    controls.target.lerpVectors(camFly.fromT, camFly.toT, camFly.hold ? Math.pow(e, 0.7) : e);
     camera.lookAt(controls.target);
     if (camFly.t >= 1) { camFly = null; controls.enabled = true; controls.update(); }
   } else controls.update();
@@ -2179,8 +2451,17 @@ function frame() {
     dummy.rotation.set(p.r, p.r * 0.7, p.r * 0.3); dummy.updateMatrix(); petals.setMatrixAt(i, dummy.matrix);
   }
   petals.instanceMatrix.needsUpdate = true;
+  updateSetu(time);
+  waterNormal.offset.set(time * 0.004, time * 0.006);
+  for (const f of lankaFires) f.material.opacity = 0.45 + Math.sin(time * 3 + f.userData.seed) * 0.15 + Math.sin(time * 7.3 + f.userData.seed) * 0.08;
+  for (const c of banners) {
+    const pa = c.geometry.attributes.position, b0 = c.userData.base;
+    for (let i = 0; i < pa.count; i++) { const x = b0[i * 3], y = b0[i * 3 + 1], w = (x + 0.55) / 1.1; pa.setZ(i, Math.sin(time * 2.2 + x * 3 + y * 1.5) * 0.12 * w); }
+    pa.needsUpdate = true;
+  }
+  updateTag();
   markers.forEach((m) => { if (m.visible) m.userData.d.scale.setScalar(1 + Math.sin(time * 4) * 0.1); });
-  composer.render();
+  if (!NORENDER) composer.render();
   requestAnimationFrame(frame);
 }
 document.addEventListener('visibilitychange', () => {
@@ -2200,6 +2481,8 @@ addEventListener('resize', () => {
 rebuildPieces();
 (async () => {
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]); } catch {}
+  try { await Promise.race([document.fonts.load(`400 46px ${DEV}`, 'राम लङ्का'), new Promise((r) => setTimeout(r, 2500))]); } catch {}
+  buildFrame();
   addLabels();
   frame();
   setTimeout(() => { $('loading').style.opacity = 0; setTimeout(() => $('loading').remove(), 650); }, 200);
@@ -2208,7 +2491,7 @@ rebuildPieces();
   renderMenu(hashCode.length === 4 || params.get('room') ? 'online' : 'home');
   getThinker();
   // test hooks
-  window.__yuddha = { S, scene, get tw() { return tweens.map((t) => [+t.t.toFixed(2), t.dur]); }, canAct, get info() { return { ...renderer.info.render, pr: pixelRatio }; }, get sel() { return selected; }, get game() { return game; }, get animating() { return animating; }, playMove, startGame, onSquare, flip, askBot, endGame };
+  window.__yuddha = { S, scene, setTag: (q) => { tagSq = q; }, updateTag, get tw() { return tweens.map((t) => [+t.t.toFixed(2), t.dur]); }, canAct, get info() { return { ...renderer.info.render, pr: pixelRatio }; }, get sel() { return selected; }, get game() { return game; }, get animating() { return animating; }, playMove, startGame, onSquare, flip, askBot, endGame };
   if (TEST === 'bot') startGame('bot', { human: params.get('side') || 'w', level: params.get('level') || 'medium', moves: (params.get('moves') || '').split(',').filter(Boolean) });
   if (TEST === 'local') startGame('local', { moves: (params.get('moves') || '').split(',').filter(Boolean) });
   if (params.get('select')) setTimeout(() => onSquare(params.get('select')), 1600);
