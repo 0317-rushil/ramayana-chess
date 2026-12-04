@@ -87,12 +87,13 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
 .tb-group{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 #banner{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:8px 22px;text-align:center;min-width:220px;pointer-events:none}
 #banner .t{font-family:var(--display);font-weight:700;letter-spacing:.1em;font-size:16px;color:var(--gold2);white-space:nowrap}
-#banner .s{font-size:15px;color:var(--muted);min-height:18px;white-space:nowrap}
+#banner .s{font-size:15px;color:var(--muted);white-space:nowrap}
+#banner .s:empty{display:none}
 #banner.check .t{color:#ff8a80;text-shadow:0 0 12px rgba(255,60,60,.6)}
-.pcard{position:absolute;left:14px;width:250px;padding:12px 14px;display:flex;gap:12px;align-items:center;transition:box-shadow .3s}
-.pcard.top{top:76px}.pcard.bottom{bottom:80px}
+.pcard{position:absolute;left:14px;width:auto;min-width:170px;max-width:300px;padding:8px 12px;display:flex;gap:10px;align-items:center;transition:box-shadow .3s}
+.pcard.top{top:66px}.pcard.bottom{bottom:80px}
 .pcard.active{box-shadow:inset 0 0 0 3px rgba(18,6,11,.55),inset 0 0 0 4px rgba(243,211,138,.9),0 0 26px rgba(243,211,138,.35),0 18px 50px rgba(0,0,0,.55)}
-.pcard .em{width:46px;height:46px;flex:none}
+.pcard .em{width:38px;height:38px;flex:none}
 .pcard .nm{font-family:var(--display);font-weight:700;color:var(--gold2);font-size:16px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcard .sd{color:var(--muted);font-size:15px;line-height:1.1}
 .pcard .caps{font-size:19px;line-height:1.1;min-height:21px;margin-top:3px;letter-spacing:-1px}
@@ -102,26 +103,19 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
 .cap-b{color:#2a0812;text-shadow:0 0 1px var(--gold),0 0 2px var(--gold)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7a7a7a;margin-left:6px;vertical-align:2px}
 .dot.on{background:#5be38f;box-shadow:0 0 8px #5be38f}
-#movesPanel{position:absolute;right:14px;top:76px;width:220px;max-height:calc(100vh - 180px);display:flex;flex-direction:column;padding:12px 10px 10px}
+#movesPanel{position:absolute;right:14px;top:66px;width:200px;max-height:calc(100vh - 170px);display:none;flex-direction:column;padding:12px 10px 10px}
+#movesPanel.open{display:flex}
 #movesPanel h3{margin:0 4px 8px;font-family:var(--display);font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:700}
 #movelist{overflow:auto;font-size:17px;display:grid;grid-template-columns:30px 1fr 1fr;row-gap:2px;padding:0 4px;scrollbar-width:thin;scrollbar-color:var(--gold3) transparent}
 #movelist .n{color:var(--gold3)}#movelist .m{color:var(--ivory);padding-left:2px}
 #movelist .m.last{color:var(--gold2);font-weight:700}
 #movelist .empty{grid-column:1/-1;color:var(--muted);font-style:italic}
 .actions{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;padding:0 8px;flex-wrap:nowrap}
-#saga{position:fixed;left:50%;top:86px;transform:translateX(-50%) translateY(-8px) scale(.96);opacity:0;transition:.45s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:25;text-align:center;
-  padding:10px 34px 12px;min-width:300px;background:linear-gradient(180deg,rgba(246,224,170,.97),rgba(222,186,118,.97));color:#4a0d1c;border-radius:6px;
-  box-shadow:0 0 0 2px #8a5a1c,0 0 0 5px rgba(246,224,170,.4),0 14px 40px rgba(0,0,0,.5)}
-#saga::before,#saga::after{content:"";position:absolute;top:-4px;bottom:-4px;width:14px;border-radius:7px;background:linear-gradient(90deg,#6a3a10,#c08a3a,#6a3a10)}
-#saga::before{left:-10px}#saga::after{right:-10px}
-#saga.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
-#saga .dev{font-family:var(--dev);font-size:22px;line-height:1.2;color:#7a1020}
-#saga .en{font-family:var(--body);font-style:italic;font-weight:700;font-size:18px}
 #tag{position:fixed;left:0;top:0;pointer-events:none;z-index:15;padding:6px 12px 7px;text-align:center;transform:translate(-50%,-100%);opacity:0;transition:opacity .2s;white-space:nowrap;
   background:linear-gradient(180deg,rgba(92,17,36,.95),rgba(34,8,18,.95));border:1px solid var(--gold);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 #tag.show{opacity:1}
-#tag .dev{font-family:var(--dev);font-size:20px;color:var(--gold2);line-height:1.15}
-#tag .en{font-family:var(--display);font-size:12px;letter-spacing:.08em;color:var(--ivory)}
+#tag .dev{font-family:var(--dev);font-size:18px;color:var(--gold2)}
+#tag .en{font-family:var(--display);font-size:13px;letter-spacing:.06em;color:var(--ivory)}
 #tag .role{font-size:13px;color:var(--muted)}
 .dev{font-family:var(--dev)}
 .title-dev{font-family:var(--dev);font-size:30px;color:var(--gold2);margin-top:2px;letter-spacing:.05em}
@@ -142,6 +136,7 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
 .legend{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 14px;text-align:left;margin-top:14px;align-items:center}
 .legend .h{font-family:var(--display);font-size:11px;letter-spacing:.2em;color:var(--gold);padding-bottom:4px;border-bottom:1px solid rgba(217,168,78,.35)}
 .legend .g{font-size:28px;line-height:1;text-align:center}
+.legend .g span{font-size:30px;color:#f7ecd6}
 .legend b{font-family:var(--display);color:var(--gold2);font-size:14px;letter-spacing:.03em;display:block}
 .legend span{color:var(--muted);font-size:15px;line-height:1.15;display:block}
 
@@ -164,9 +159,7 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
   #banner .t{font-size:14px}#banner .s{font-size:13px}
   .actions{bottom:12px}.actions .btn{padding:9px 11px;font-size:12px}
   #toast{top:132px;font-size:15px}
-  #saga{top:118px;min-width:0;width:calc(100% - 60px);padding:8px 16px 9px}#saga .dev{font-size:18px}#saga .en{font-size:15px}
-}
-@media (min-width:821px){ #btnMoves{display:none} }
+  }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -184,7 +177,6 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
     </div>
     <div class="tb-group">
       <button class="icon-btn" id="btnMoves">Moves</button>
-      <button class="icon-btn" id="btnLegend" title="Who's who">Cast</button>
       <button class="icon-btn" id="btnFlip" title="Rotate the board">⟲ Flip</button>
       <button class="icon-btn" id="btnSound" aria-pressed="true" title="Sound">♪ Sound</button>
     </div>
@@ -192,7 +184,7 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
   <div id="banner" class="panel"><div class="t" id="turnText">Ayodhya to move</div><div class="s" id="subText"></div></div>
   <div class="pcard panel top" id="cardTop"></div>
   <div class="pcard panel bottom" id="cardBottom"></div>
-  <div id="movesPanel" class="panel"><h3>CHRONICLE OF MOVES</h3><div id="movelist"></div></div>
+  <div id="movesPanel" class="panel"><h3>MOVES</h3><div id="movelist"></div></div>
   <div class="actions">
     <button class="btn small ghost" id="btnUndo">↶ Undo</button>
     <button class="btn small ghost" id="btnResign">⚑ Resign</button>
@@ -202,7 +194,6 @@ input[type=text]:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,2
 
 <div id="modal" class="hidden"><div class="card panel" id="modalCard"></div></div>
 <div id="toast" class="panel"></div>
-<div id="saga" aria-live="polite"></div>
 <div id="tag"></div>
 
 <script type="importmap">
@@ -241,10 +232,10 @@ const clean = (s, d) => (String(s || '').replace(/[^\p{L}\p{N} ._'-]/gu, '').tri
 const SIDE = { w: 'Ayodhya', b: 'Lanka' };
 const ARMY = { w: "Rama's Vanara Sena", b: "Ravana's Rakshasa host" };
 const CAST = {
-  w: { k: ['Rama', 'King · prince of Ayodhya, bearer of the Kodanda bow'], q: ['Hanuman', 'Queen · son of Vayu, wielder of the gada'], r: ['Gopuram', 'Rook · temple tower of Ayodhya'], b: ['Gaja', 'Bishop · royal elephant with howdah'], n: ['Ashva', 'Knight · war horse of the Raghu line'], p: ['Vanara', 'Pawn · monkey warrior of Kishkindha'] },
-  b: { k: ['Ravana', 'King · ten-headed lord of Lanka'], q: ['Indrajit', 'Queen · Meghanada, wielder of the trident'], r: ['Lanka Fort', 'Rook · fire-lit tower of the golden city'], b: ['Gaja', 'Bishop · war elephant of Lanka'], n: ['Ashva', 'Knight · horned demon steed'], p: ['Rakshasa', 'Pawn · horned demon soldier'] },
+  w: { k: ['Rama', 'King'], q: ['Sita', 'Queen'], r: ['Mandir', 'Rook'], b: ['Lakshmana', 'Bishop'], n: ['Hanuman', 'Knight'], p: ['Vanara', 'Pawn'] },
+  b: { k: ['Ravana', 'King'], q: ['Mandodari', 'Queen'], r: ['Lanka Fort', 'Rook'], b: ['Indrajit', 'Bishop'], n: ['Kumbhakarna', 'Knight'], p: ['Rakshasa', 'Pawn'] },
 };
-const DEVN = { w: { k: 'राम', q: 'हनुमान', r: 'गोपुरम्', b: 'गज', n: 'अश्व', p: 'वानर' }, b: { k: 'रावण', q: 'इन्द्रजित्', r: 'लङ्का दुर्ग', b: 'गज', n: 'अश्व', p: 'राक्षस' } };
+const DEVN = { w: { k: 'राम', q: 'सीता', r: 'मन्दिर', b: 'लक्ष्मण', n: 'हनुमान', p: 'वानर' }, b: { k: 'रावण', q: 'मन्दोदरी', r: 'लङ्का दुर्ग', b: 'इन्द्रजित्', n: 'कुम्भकर्ण', p: 'राक्षस' } };
 const GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const SUN_SVG = `<svg viewBox="0 0 100 100" class="__C__" aria-hidden="true"><defs><radialGradient id="sg__I__" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#e9b955"/><stop offset="1" stop-color="#9a6a24"/></radialGradient></defs>
@@ -528,438 +519,472 @@ function bake(root) {
   return out;
 }
 
-const PETAL = new THREE.SphereGeometry(0.034, 10, 6);
-const BEAD = new THREE.SphereGeometry(0.012, 6, 4);
-const BASE_PTS = [[0, 0], [0.4, 0], [0.415, 0.02], [0.408, 0.05], [0.37, 0.072], [0.372, 0.1], [0.335, 0.122], [0.3, 0.143], [0.27, 0.165], [0, 0.17]];
-function base(S, s = 1) {
+/* =====================================================================
+   SCULPTING HELPERS (smooth, temple-bronze style figures)
+   ===================================================================== */
+SKIN.human = new THREE.MeshPhysicalMaterial({ color: 0xd8a070, roughness: 0.45, sheen: 0.6, sheenColor: new THREE.Color(0xffd0a0) });
+SKIN.rama.color.set(0x3b62b8);
+SKIN.rakshasa.color.set(0x8a4a34);
+MAT.hair = new THREE.MeshPhysicalMaterial({ color: 0x1a0d0a, roughness: 0.35, clearcoat: 0.5 });
+MAT.lotus = new THREE.MeshPhysicalMaterial({ color: 0xff8fb4, roughness: 0.4, sheen: 1, sheenColor: new THREE.Color(0xffd0e0), emissive: 0x401020 });
+MAT.setu = new THREE.MeshStandardMaterial({ color: 0x9c8a74, roughness: 0.85 });
+MAT.rockS = new THREE.MeshStandardMaterial({ color: 0x6a5238, roughness: 0.9 });
+MAT.sindoor = new THREE.MeshPhysicalMaterial({ color: 0xb8162c, roughness: 0.55, sheen: 1, sheenColor: new THREE.Color(0xff8080) });
+
+// lathe with an oval cross-section: bodies are broader side to side than front to back
+function oval(pts, mat, sz = 0.72, seg = 48) { const m = lathe(pts, mat, seg); m.scale.z = sz; return m; }
+// lathe with soft vertical flutes (temple towers, gada heads, amalaka) and optional horizontal courses
+function ribbed(pts, mat, n, amp, bands = null) {
+  const geo = new THREE.LatheGeometry(smoothPts(pts), Math.max(48, n * 4));
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    if (Math.hypot(x, z) < 1e-5) continue;
+    let k = 1 + amp * Math.cos(Math.atan2(z, x) * n);
+    if (bands) k *= 1 + bands[1] * Math.sin((y * TAU) / bands[0]);
+    p.setXYZ(i, x * k, y, z * k);
+  }
+  geo.computeVertexNormals();
+  return mesh(geo, mat);
+}
+// a flat drape (sash, pallu, scarf) that follows a curve and lies against the body
+function band(pts, w0, w1, th, mat, seg = 48, rad = 12) {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => V3(...p)));
+  const pos = [], idx = [];
+  const c = new THREE.Vector3(), t = new THREE.Vector3(), n = new THREE.Vector3(), b = new THREE.Vector3();
+  for (let i = 0; i <= seg; i++) {
+    const u = i / seg, w = w0 + (w1 - w0) * u;
+    curve.getPointAt(u, c); curve.getTangentAt(u, t);
+    n.set(c.x, 0, c.z); if (n.lengthSq() < 1e-8) n.set(0, 0, -1); n.normalize();
+    b.crossVectors(t, n).normalize(); n.crossVectors(b, t).normalize();
+    for (let j = 0; j <= rad; j++) { const a = (j / rad) * TAU; pos.push(c.x + b.x * Math.cos(a) * w + n.x * Math.sin(a) * th, c.y + b.y * Math.cos(a) * w + n.y * Math.sin(a) * th, c.z + b.z * Math.cos(a) * w + n.z * Math.sin(a) * th); }
+  }
+  for (let i = 0; i < seg; i++) for (let j = 0; j < rad; j++) { const a = i * (rad + 1) + j, d = a + rad + 1; idx.push(a, d, a + 1, d, d + 1, a + 1); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  return mesh(geo, mat);
+}
+function limb(g, mat, pts, r = 0.03, bangle = null) {
+  g.add(taper(pts, r, r * 0.72, mat, 24, 12));
+  const h = pts[pts.length - 1]; g.add(sph(r * 0.9, mat, ...h));
+  if (bangle) {
+    const p = pts[pts.length - 2], d = V3(h[0] - p[0], h[1] - p[1], h[2] - p[2]).normalize();
+    const b = mesh(new THREE.TorusGeometry(r * 0.78, r * 0.2, 8, 24), bangle, h[0] - d.x * r * 1.3, h[1] - d.y * r * 1.3, h[2] - d.z * r * 1.3);
+    b.quaternion.setFromUnitVectors(V3(0, 0, 1), d); g.add(b);
+  }
+}
+const mirror3 = (pts) => pts.map(([x, y, z]) => [-x, y, z]);
+// almond eyes, nose, tilak and earrings on a head centred at (x,y,z) looking toward -z
+function visage(g, x, y, z, r, o = {}) {
+  for (const s of [-1, 1]) {
+    if (o.red) g.add(sph(r * 0.12, MAT.redEye, x + s * r * 0.36, y + r * 0.08, z - r * 0.84, 1.3, 0.7, 0.5));
+    else g.add(sph(r * 0.12, MAT.eye, x + s * r * 0.34, y + r * 0.08, z - r * 0.84, 1.35, 0.62, 0.5));
+    if (o.ears !== false) g.add(sph(r * 0.11, o.gem || MAT.gold, x + s * r * 0.92, y - r * 0.5, z, 1, 1.4, 1));
+  }
+  if (o.skin) g.add(sph(r * 0.11, o.skin, x, y - r * 0.12, z - r * 0.93, 0.8, 1.1, 0.8));
+  if (o.tilak) g.add(sph(r * 0.075, MAT.tilak, x, y + r * 0.42, z - r * 0.92, 0.6, 1.8, 0.4));
+}
+// the lotus pedestal (padma pitha) every piece stands on
+const PED_PLINTH = [[0, 0], [0.4, 0], [0.41, 0.02], [0.4, 0.045], [0.37, 0.06], [0.36, 0.075], [0, 0.075]];
+let LOTUS_GEO = null;
+function lotusGeo() {
+  if (LOTUS_GEO) return LOTUS_GEO;
+  const geo = new THREE.LatheGeometry(smoothPts([[0, 0.068], [0.35, 0.068], [0.368, 0.092], [0.355, 0.125], [0.31, 0.152], [0.265, 0.168], [0, 0.17]]), 96);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    if (Math.hypot(x, z) < 1e-5) continue;
+    const w = THREE.MathUtils.smoothstep(y, 0.07, 0.1) * (1 - THREE.MathUtils.smoothstep(y, 0.155, 0.168));
+    const petal = Math.pow(Math.abs(Math.cos(Math.atan2(z, x) * 8)), 0.7);
+    const k = 1 - 0.07 * (1 - petal) * w;
+    p.setXYZ(i, x * k, y + 0.008 * petal * w, z * k);
+  }
+  geo.computeVertexNormals();
+  return (LOTUS_GEO = geo);
+}
+function pedestal(S, s = 1) {
   const g = new THREE.Group();
-  g.add(lathe(BASE_PTS, S.body, 64));
+  g.add(lathe(PED_PLINTH, S.body, 72));
   g.add(cyl(0.398, 0.398, 0.006, MAT.felt, 0, 0.003, 0, 64));
-  g.add(torus(0.374, 0.016, S.trim, 0, 0.088, 0));
-  g.add(torus(0.275, 0.012, S.trim, 0, 0.163, 0));
-  g.add(ring(28, 0.412, 0.034, () => mesh(BEAD, S.trim)));
-  g.add(ring(16, 0.318, 0.128, (a) => { const p = mesh(PETAL, S.trim); p.scale.set(0.9, 0.32, 1.9); p.rotation.order = 'YXZ'; p.rotation.set(0.42, Math.PI / 2 - a, 0); return p; }));
-  g.add(ring(8, 0.392, 0.058, () => sph(0.016, S.gem, 0, 0, 0)));
+  g.add(torus(0.404, 0.008, S.trim, 0, 0.03, 0));
+  g.add(mesh(lotusGeo(), S.trim));
   g.scale.setScalar(s);
   return g;
 }
-function arm(g, mat, from, to, r = 0.038, bangle = MAT.gold) {
-  g.add(taper([from, [(from[0] + to[0]) / 2 + (to[0] > 0 ? 0.02 : -0.02), (from[1] + to[1]) / 2, (from[2] + to[2]) / 2], to], r, r * 0.8, mat, 16, 12));
-  g.add(sph(r * 0.95, mat, ...to));
-  const b = torus(r * 0.95, r * 0.22, bangle, to[0] * 0.98 + from[0] * 0.02, to[1] + 0.03, to[2]);
-  g.add(b);
+const FLAME_GEO = new THREE.LatheGeometry(smoothPts([[0, 0], [0.5, 0.18], [0.55, 0.38], [0.32, 0.68], [0, 1]]), 12);
+// prabhavali: the arch of flames behind a royal head
+function prabha(g, mat, R, y, z, flames = 13) {
+  const a0 = -0.16 * Math.PI, arc = 1.32 * Math.PI;
+  g.add(torus(R, R * 0.07, mat, 0, y, z, 0, 0, a0, arc));
+  g.add(torus(R * 0.86, R * 0.03, mat, 0, y, z, 0, 0, a0, arc));
+  for (let i = 0; i < flames; i++) {
+    const a = a0 + (arc * (i + 0.5)) / flames, f = mesh(FLAME_GEO, mat, Math.cos(a) * R * 1.04, y + Math.sin(a) * R * 1.04, z);
+    f.scale.set(R * 0.2, R * 0.34, R * 0.08); f.rotation.z = a - Math.PI / 2; g.add(f);
+  }
+  for (const s of [-1, 1]) g.add(sph(R * 0.11, mat, s * Math.cos(a0) * R, y + Math.sin(a0) * R, z));
 }
+function kirita(mat, r, h, y, z = 0) {
+  const m = lathe([[0, 0], [r, 0], [r * 1.03, h * 0.07], [r * 0.86, h * 0.16], [r * 0.9, h * 0.22], [r * 0.66, h * 0.4], [r * 0.52, h * 0.55], [r * 0.56, h * 0.6], [r * 0.32, h * 0.78], [r * 0.16, h * 0.9], [r * 0.06, h * 0.96], [0, h]], mat, 48);
+  m.position.set(0, y, z); return m;
+}
+function lotus(r) {
+  const g = new THREE.Group();
+  const P = new THREE.SphereGeometry(1, 12, 8);
+  for (const [n, tilt, len, off] of [[8, 1.05, 1, 0], [6, 0.5, 0.8, 0.5]]) {
+    for (let i = 0; i < n; i++) {
+      const q = new THREE.Group(); q.rotation.order = 'YXZ'; q.rotation.set(tilt, ((i + off) / n) * TAU, 0);
+      const p = mesh(P, MAT.lotus, 0, r * 0.55 * len, 0); p.scale.set(r * 0.32, r * 0.6 * len, r * 0.12); q.add(p); g.add(q);
+    }
+  }
+  g.add(sph(r * 0.22, MAT.gold, 0, r * 0.15, 0));
+  return g;
+}
+// lower garments, in figure space (feet at 0, crown of the head at about 1)
+function dhoti(mat, w = 1) {
+  const m = robe([[0, 0], [0.24 * w, 0], [0.236 * w, 0.025], [0.2 * w, 0.12], [0.165 * w, 0.28], [0.148 * w, 0.42], [0.14 * w, 0.5], [0.132 * w, 0.56], [0, 0.565]], mat, 22, 0.05, 0.5, 0);
+  m.scale.z = 0.8; return m;
+}
+function saree(mat) {
+  const m = robe([[0, 0], [0.25, 0], [0.246, 0.025], [0.2, 0.13], [0.162, 0.3], [0.152, 0.42], [0.156, 0.5], [0.13, 0.58], [0.106, 0.62], [0, 0.625]], mat, 30, 0.035, 0.56, 0);
+  m.scale.z = 0.8; return m;
+}
+function girdle(g, mat, R, y) { const t = torus(R, 0.012, mat, 0, y, 0); t.scale.set(1, 0.8, 1); g.add(t); }
+function chest(g, skin, w = 1) {
+  g.add(oval([[0, 0.53], [0.13 * w, 0.53], [0.122 * w, 0.6], [0.132 * w, 0.67], [0.155 * w, 0.735], [0.163 * w, 0.77], [0.13 * w, 0.8], [0.06 * w, 0.822], [0.042, 0.84], [0.04, 0.865], [0, 0.87]], skin, 0.68));
+}
+function necklace(g, mat, gem, R, y, z = -0.01, tilt = 0.45) {
+  const t = torus(R, 0.007, mat, 0, y, z, Math.PI / 2 + tilt); g.add(t);
+  g.add(sph(0.016, gem, 0, y - Math.sin(tilt) * R * 0.95, z - Math.cos(tilt) * R * 0.95 - 0.004, 1, 1.3, 0.6));
+}
+function figure(g, s, y0) { const f = new THREE.Group(); f.scale.setScalar(s); f.position.y = y0; g.add(f); return f; }
+function archWin(w, h, mat) {
+  const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(-w / 2, h * 0.6); s.quadraticCurveTo(-w / 2, h * 0.92, 0, h); s.quadraticCurveTo(w / 2, h * 0.92, w / 2, h * 0.6); s.lineTo(w / 2, 0); s.lineTo(-w / 2, 0);
+  return mesh(new THREE.ShapeGeometry(s, 10), mat);
+}
+let ramaTex = null;
+const getRamaTex = () => ramaTex || (ramaTex = canvasTex(256, 128, (c, w, h) => { c.font = `700 96px "Tiro Devanagari Sanskrit", "Kohinoor Devanagari", serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffdd88'; c.fillText('राम', w / 2, h / 2 + 8); }));
 
 /* =====================================================================
    PIECES  (built facing -z; Lanka's pieces are turned around)
    ===================================================================== */
+// Pawn: a Vanara carrying a stone of Ram Setu
 function makeVanara(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 0.82));
-  g.add(robe([[0, 0.13], [0.2, 0.13], [0.19, 0.18], [0.155, 0.28], [0.13, 0.36], [0.125, 0.41], [0.12, 0.44], [0.08, 0.47], [0, 0.475]], S.body, 14, 0.06, 0.38, 0.13));
-  g.add(torus(0.146, 0.017, S.trim, 0, 0.29, 0));
-  g.add(sph(0.02, S.gem, 0, 0.29, -0.155));
-  g.add(torus(0.1, 0.014, S.trim, 0, 0.44, -0.01, Math.PI / 2 + 0.3));
-  g.add(sph(0.016, S.gem, 0, 0.405, -0.105));
-  g.add(sph(0.115, SKIN.vanara, 0, 0.56, 0));
-  g.add(sph(0.07, SKIN.vanaraFace, 0, 0.535, -0.078, 1, 0.82, 0.8));
-  g.add(sph(0.085, SKIN.vanaraFace, 0, 0.585, -0.05, 1.05, 0.55, 0.75));
-  face(g, 0, 0.575, -0.02, 0.1, { ears: false, tilak: true });
-  for (const s of [-1, 1]) { g.add(sph(0.04, SKIN.vanaraFace, s * 0.115, 0.575, 0, 0.5, 1, 0.9)); g.add(sph(0.022, SKIN.vanara, s * 0.122, 0.575, -0.005, 0.4, 0.7, 0.6)); }
-  g.add(torus(0.104, 0.016, S.trim, 0, 0.63, 0));
-  g.add(cone(0.03, 0.07, S.trim, 0, 0.67, -0.04));
-  g.add(sph(0.022, S.gem, 0, 0.635, -0.105));
-  g.add(taper([[0, 0.2, 0.13], [0, 0.26, 0.26], [0, 0.45, 0.32], [0, 0.65, 0.27], [0, 0.73, 0.16], [0.02, 0.68, 0.1], [0.03, 0.62, 0.14]], 0.028, 0.01, SKIN.vanara, 64));
-  arm(g, SKIN.vanara, [0.12, 0.42, 0], [0.18, 0.33, -0.05]);
-  const gada = new THREE.Group();
-  gada.add(cyl(0.011, 0.011, 0.34, S.trim, 0, 0, 0, 12));
-  gada.add(sph(0.05, S.trim, 0, 0.19, 0, 1, 1.15, 1));
-  gada.add(torus(0.046, 0.008, S.trim, 0, 0.19, 0));
-  gada.add(cone(0.014, 0.04, S.trim, 0, 0.26, 0));
-  gada.position.set(0.19, 0.36, -0.05); gada.rotation.z = -0.3; gada.rotation.x = 0.15;
-  g.add(gada);
+  const g = new THREE.Group(); g.add(pedestal(S, 0.8));
+  const f = figure(g, 0.62, 0.136);
+  f.add(dhoti(S.body)); girdle(f, S.trim, 0.134, 0.55);
+  chest(f, SKIN.vanara, 0.95);
+  f.add(sph(0.082, SKIN.vanara, 0, 0.9, 0, 1, 1, 0.95));
+  f.add(sph(0.058, SKIN.vanaraFace, 0, 0.9, -0.042, 1.05, 0.9, 0.7));
+  f.add(sph(0.042, SKIN.vanaraFace, 0, 0.865, -0.065, 1.1, 0.75, 0.8));
+  visage(f, 0, 0.915, -0.012, 0.07, { ears: false });
+  for (const s of [-1, 1]) f.add(sph(0.028, SKIN.vanaraFace, s * 0.083, 0.9, 0, 0.45, 1, 0.9));
+  f.add(taper([[0, 0.4, 0.1], [0, 0.34, 0.22], [0, 0.5, 0.31], [0, 0.72, 0.3], [0, 0.84, 0.2], [0, 0.8, 0.13]], 0.024, 0.01, SKIN.vanara, 48));
+  limb(f, SKIN.vanara, [[0.15, 0.76, 0], [0.19, 0.64, -0.06], [0.1, 0.62, -0.15]], 0.03);
+  limb(f, SKIN.vanara, mirror3([[0.15, 0.76, 0], [0.19, 0.64, -0.06], [0.1, 0.62, -0.15]]), 0.03);
+  f.add(sph(0.095, MAT.setu, 0, 0.64, -0.17, 1.35, 0.72, 0.85));
+  const lbl = mesh(new THREE.PlaneGeometry(0.15, 0.075), new THREE.MeshBasicMaterial({ map: getRamaTex(), color: new THREE.Color(2.2, 1.6, 0.8), transparent: true, depthWrite: false }), 0, 0.645, -0.252);
+  lbl.rotation.y = Math.PI; f.add(lbl);
   return g;
 }
+// Pawn: a horned Rakshasa with a spiked club
 function makeRakshasa(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 0.82));
-  g.add(robe([[0, 0.13], [0.2, 0.13], [0.19, 0.18], [0.165, 0.28], [0.14, 0.37], [0.155, 0.43], [0.09, 0.47], [0, 0.475]], S.body, 10, 0.05, 0.36, 0.13));
-  g.add(torus(0.152, 0.017, S.trim, 0, 0.3, 0));
-  g.add(torus(0.13, 0.012, S.trim, 0, 0.36, 0));
+  const g = new THREE.Group(); g.add(pedestal(S, 0.8));
+  const f = figure(g, 0.62, 0.136);
+  f.add(dhoti(S.body)); girdle(f, S.trim, 0.134, 0.55);
+  chest(f, SKIN.rakshasa, 1.05);
+  necklace(f, S.trim, S.gem, 0.07, 0.79);
+  f.add(sph(0.082, SKIN.rakshasa, 0, 0.9, 0, 1, 1, 0.95));
+  f.add(sph(0.05, SKIN.rakshasa, 0, 0.86, -0.05, 1.15, 0.8, 0.85));
+  visage(f, 0, 0.91, 0, 0.075, { red: true, ears: false });
   for (const s of [-1, 1]) {
-    g.add(sph(0.06, S.trim, s * 0.14, 0.44, 0, 1, 0.6, 1));
-    g.add(cone(0.024, 0.09, S.trim, s * 0.17, 0.48, 0, 0, -s * 0.9, 12));
+    f.add(cone(0.009, 0.035, SKIN.horn, s * 0.028, 0.86, -0.088, 0, 0, 8));
+    f.add(taper([[s * 0.05, 0.95, 0], [s * 0.1, 1.0, 0.01], [s * 0.115, 1.08, 0.03], [s * 0.085, 1.15, 0.06]], 0.022, 0.003, SKIN.horn, 32, 12));
   }
-  g.add(sph(0.115, SKIN.rakshasa, 0, 0.56, 0));
-  g.add(sph(0.06, SKIN.rakshasa, 0, 0.52, -0.08, 1.1, 0.8, 0.8));
-  face(g, 0, 0.575, 0, 0.105, { red: true, ears: false, tilak: false });
-  for (const s of [-1, 1]) g.add(cone(0.011, 0.04, SKIN.horn, s * 0.032, 0.495, -0.115, Math.PI, 0, 8));
-  g.add(sph(0.05, S.trim, 0, 0.62, 0.01, 1.6, 0.45, 1.5));
-  for (const s of [-1, 1]) {
-    const h = taper([[s * 0.06, 0.62, 0], [s * 0.12, 0.69, 0.01], [s * 0.14, 0.78, 0.03], [s * 0.1, 0.86, 0.06]], 0.026, 0.004, SKIN.horn, 32, 12);
-    g.add(h);
-    for (const t of [0.67, 0.73]) g.add(torus(0.024, 0.005, S.trim, s * (0.1 + (t - 0.67) * 0.4), t, 0.012));
-  }
-  arm(g, SKIN.rakshasa, [0.13, 0.42, 0], [0.19, 0.32, -0.05]);
+  f.add(torus(0.07, 0.012, S.trim, 0, 0.945, 0));
+  limb(f, SKIN.rakshasa, [[0.16, 0.77, 0], [0.22, 0.66, -0.02], [0.24, 0.56, -0.07]], 0.032, S.trim);
+  limb(f, SKIN.rakshasa, [[-0.16, 0.77, 0], [-0.21, 0.64, 0], [-0.2, 0.53, -0.03]], 0.032, S.trim);
   const club = new THREE.Group();
-  club.add(taper([[0, -0.05, 0], [0, 0.12, 0], [0, 0.26, 0]], 0.012, 0.04, S.body, 12, 12));
-  club.add(ring(6, 0.04, 0.2, (a) => { const c = cone(0.01, 0.035, S.trim, 0, 0, 0, 0, 0, 6); c.rotation.set(0, -a, -Math.PI / 2); return c; }));
-  club.add(torus(0.016, 0.005, S.trim, 0, 0.0, 0));
-  club.position.set(0.2, 0.33, -0.05); club.rotation.z = -0.25;
-  g.add(club);
+  club.add(taper([[0, -0.1, 0], [0, 0.12, 0], [0, 0.3, 0]], 0.014, 0.045, S.trim, 16, 12));
+  club.add(sph(0.046, S.trim, 0, 0.3, 0));
+  for (let i = 0; i < 7; i++) { const a = (i / 7) * TAU, c = cone(0.01, 0.04, S.trim, Math.cos(a) * 0.04, 0.22 + (i % 2) * 0.05, Math.sin(a) * 0.04, 0, 0, 8); c.rotation.set(0, -a, -Math.PI / 2); club.add(c); }
+  club.position.set(0.24, 0.56, -0.07); club.rotation.z = -0.2; f.add(club);
   return g;
 }
-function makeGopuram(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 1));
-  g.add(box(0.5, 0.08, 0.5, S.body, 0, 0.2, 0));
-  g.add(box(0.52, 0.02, 0.52, S.trim, 0, 0.245, 0));
-  // entrance archway on all four faces
+// Rook: a temple of Ayodhya, a curved Nagara shikhara crowned by an amalaka and kalasha
+function makeMandir(S) {
+  const g = new THREE.Group(); g.add(pedestal(S, 1));
+  g.add(ribbed([[0, 0.165], [0.27, 0.165], [0.272, 0.19], [0.25, 0.21], [0.24, 0.4], [0.252, 0.415], [0.258, 0.44], [0, 0.44]], S.body, 16, 0.025));
+  g.add(torus(0.262, 0.012, S.trim, 0, 0.432, 0));
+  g.add(torus(0.252, 0.01, S.trim, 0, 0.215, 0));
   for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * TAU;
     const d = new THREE.Group();
-    d.add(box(0.1, 0.07, 0.012, MAT.fireWin, 0, 0.3, -0.236));
-    d.add(torus(0.05, 0.008, S.trim, 0, 0.335, -0.238, 0, 0, 0, Math.PI));
-    d.rotation.y = a; g.add(d);
+    const w = archWin(0.09, 0.15, MAT.fireWin); w.position.set(0, 0.235, -0.243); w.rotation.y = Math.PI; d.add(w);
+    d.add(torus(0.05, 0.008, S.trim, 0, 0.325, -0.246, 0, 0, 0, Math.PI));
+    d.rotation.y = (i / 4) * TAU; g.add(d);
   }
-  let y = 0.255;
-  for (let i = 0; i < 6; i++) {
-    const w = 0.47 - i * 0.062, h = i === 0 ? 0.13 : 0.095;
-    g.add(box(w, h, w, S.body, 0, y + h / 2, 0));
-    for (let f = 0; f < 4; f++) {
-      const side = new THREE.Group();
-      const n = Math.max(2, 4 - Math.floor(i / 2));
-      for (let k = 0; k < n; k++) {
-        const x = (k - (n - 1) / 2) * (w / n);
-        side.add(box(w / n * 0.5, h * 0.55, 0.014, S.trim, x, y + h * 0.48, -w / 2 - 0.004));
-        side.add(sph(w / n * 0.16, S.trim, x, y + h * 0.88, -w / 2 - 0.004, 1, 1, 0.5));
-      }
-      side.rotation.y = (f / 4) * TAU; g.add(side);
-    }
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(sph(0.016, S.trim, sx * (w / 2 + 0.01), y + h + 0.012, sz * (w / 2 + 0.01)));
-    g.add(box(w + 0.03, 0.016, w + 0.03, S.trim, 0, y + h + 0.003, 0));
-    y += h + 0.013;
-  }
-  const vault = lathe([[0, -0.1], [0.07, -0.1], [0.085, -0.05], [0.08, 0.05], [0.07, 0.1], [0, 0.1]], S.trim, 48);
-  vault.rotation.z = Math.PI / 2; vault.position.set(0, y + 0.06, 0); g.add(vault);
-  for (const x of [-0.085, 0, 0.085]) {
-    const fin = lathe([[0, 0], [0.028, 0.01], [0.034, 0.032], [0.02, 0.055], [0.008, 0.08], [0.012, 0.09], [0, 0.12]], S.trim, 32);
-    fin.position.set(x, y + 0.115, 0); g.add(fin);
-  }
-  g.add(sph(0.026, S.gem, 0, y + 0.06, -0.085));
-  g.add(sph(0.026, S.gem, 0, y + 0.06, 0.085));
-  return g;
-}
-function makeLankaFort(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 1));
-  g.add(lathe([[0, 0.15], [0.275, 0.15], [0.255, 0.2], [0.23, 0.4], [0.222, 0.57], [0.265, 0.6], [0.268, 0.7], [0, 0.7]], S.body, 12, false));
-  g.add(torus(0.25, 0.016, S.trim, 0, 0.27, 0));
-  g.add(torus(0.236, 0.014, S.trim, 0, 0.4, 0));
-  g.add(torus(0.27, 0.014, S.trim, 0, 0.6, 0));
-  g.add(torus(0.27, 0.014, S.trim, 0, 0.7, 0));
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * TAU + Math.PI / 12;
-    const m = box(0.07, 0.085, 0.06, S.body, Math.sin(a) * 0.235, 0.74, Math.cos(a) * 0.235); m.rotation.y = a; g.add(m);
-    g.add(cone(0.014, 0.045, S.trim, Math.sin(a) * 0.235, 0.805, Math.cos(a) * 0.235, 0, 0, 8));
-  }
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * TAU;
-    const w = new THREE.Group();
-    w.add(box(0.05, 0.085, 0.02, MAT.fireWin, 0, 0.47, 0.232));
-    const arch = cyl(0.025, 0.025, 0.02, MAT.fireWin, 0, 0.512, 0.232, 16); arch.rotation.x = Math.PI / 2; w.add(arch);
-    w.add(torus(0.032, 0.006, S.trim, 0, 0.512, 0.236, 0, 0, 0, Math.PI));
-    w.add(box(0.075, 0.012, 0.03, S.trim, 0, 0.425, 0.236));
-    w.rotation.y = a; g.add(w);
-  }
-  const dome = lathe([[0, 0.7], [0.13, 0.71], [0.155, 0.77], [0.14, 0.84], [0.09, 0.91], [0.04, 0.96], [0.02, 1.0], [0.008, 1.06], [0, 1.08]], S.trim, 64);
-  g.add(dome);
-  for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; g.add(taper([[Math.cos(a) * 0.13, 0.715, Math.sin(a) * 0.13], [Math.cos(a) * 0.158, 0.79, Math.sin(a) * 0.158], [Math.cos(a) * 0.1, 0.9, Math.sin(a) * 0.1], [Math.cos(a) * 0.025, 0.98, Math.sin(a) * 0.025]], 0.009, 0.004, S.body, 16, 6)); }
-  g.add(sph(0.022, S.gem, 0, 1.0, 0));
-  g.add(cyl(0.004, 0.004, 0.16, S.trim, 0, 1.14, 0, 6));
-  const flag = new THREE.Shape(); flag.moveTo(0, 0); flag.quadraticCurveTo(0.06, 0.01, 0.11, -0.025); flag.quadraticCurveTo(0.06, -0.035, 0, -0.06);
-  const fm = new THREE.Mesh(new THREE.ShapeGeometry(flag, 12), S.cloth); fm.position.set(0.004, 1.21, 0); g.add(fm);
+  g.add(ribbed([[0, 0.44], [0.236, 0.44], [0.232, 0.52], [0.21, 0.61], [0.172, 0.7], [0.128, 0.78], [0.088, 0.835], [0.062, 0.86], [0, 0.865]], S.body, 20, 0.055, [0.055, 0.025]));
+  g.add(ribbed([[0, 0.855], [0.06, 0.858], [0.088, 0.882], [0.062, 0.906], [0, 0.91]], S.trim, 24, 0.08));
+  g.add(lathe([[0, 0.905], [0.03, 0.91], [0.046, 0.935], [0.036, 0.965], [0.016, 0.975], [0.022, 0.985], [0.008, 1.01], [0, 1.02]], S.trim, 32));
+  g.add(cyl(0.004, 0.004, 0.14, S.trim, 0, 1.07, 0, 6));
+  const fl = new THREE.Shape(); fl.moveTo(0, 0); fl.quadraticCurveTo(0.06, 0.01, 0.11, -0.025); fl.quadraticCurveTo(0.06, -0.035, 0, -0.06);
+  const fm = new THREE.Mesh(new THREE.ShapeGeometry(fl, 12), MAT.saffron); fm.position.set(0.004, 1.13, 0); g.add(fm);
   const fm2 = fm.clone(); fm2.rotation.y = Math.PI; fm2.scale.x = -1; g.add(fm2);
   return g;
 }
-const HORSE = (() => {
-  const s = new THREE.Shape();
-  s.moveTo(-0.16, 0);
-  s.lineTo(0.15, 0);
-  s.splineThru([V2(0.145, 0.1), V2(0.13, 0.22), V2(0.2, 0.28), V2(0.3, 0.33), V2(0.345, 0.39), V2(0.335, 0.45), V2(0.29, 0.475), V2(0.2, 0.52), V2(0.12, 0.57), V2(0.085, 0.62)]);
-  s.lineTo(0.05, 0.715);
-  s.lineTo(0.01, 0.62);
-  s.splineThru([V2(-0.06, 0.585), V2(-0.13, 0.53), V2(-0.185, 0.42), V2(-0.21, 0.28), V2(-0.205, 0.14), V2(-0.16, 0)]);
-  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.15, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.032, bevelSegments: 5, curveSegments: 14 });
-  geo.translate(-0.07, 0, -0.075);
-  geo.computeVertexNormals();
-  return geo;
-})();
-function makeAshva(S, lanka) {
-  const g = new THREE.Group();
-  g.add(base(S, 1));
-  const h = new THREE.Group();
-  h.add(new THREE.Mesh(HORSE, S.body));
-  // rounded volumes so the head reads as sculpted, not a cut-out
-  h.add(sph(0.17, S.body, -0.07, 0.2, 0, 0.9, 1.25, 0.78));
-  h.add(sph(0.12, S.body, 0.03, 0.43, 0, 1.1, 0.95, 1.08));
-  h.add(sph(0.1, S.body, 0.1, 0.52, 0, 1.05, 0.8, 1.05));
-  h.add(sph(0.09, S.body, 0.2, 0.43, 0, 1.25, 0.82, 1.02));
-  h.add(sph(0.075, S.body, 0.255, 0.405, 0, 1.0, 0.9, 1.08));
-  for (const z of [-1, 1]) h.add(taper([[0.04, 0.63, z * 0.045], [0.05, 0.7, z * 0.05], [0.07, 0.76, z * 0.04]], 0.03, 0.004, S.body, 12, 10));
-  h.position.y = 0.15; h.rotation.y = Math.PI / 2;
-  // flowing mane strands
-  const maneMat = lanka ? S.cloth : S.trim;
-  for (let i = 0; i < 9; i++) {
-    const t = i / 8, x = -0.12 - t * 0.17, y = 0.6 - t * 0.47;
-    for (const z of [-0.04, 0.04]) h.add(taper([[x + 0.03, y, z * 0.5], [x - 0.04, y - 0.03, z], [x - 0.07, y - 0.09, z * 1.4]], 0.022, 0.004, maneMat, 10, 8));
+// Rook: a round tower of golden Lanka with fire in its windows and on its dome
+function makeLankaFort(S) {
+  const g = new THREE.Group(); g.add(pedestal(S, 1));
+  g.add(ribbed([[0, 0.165], [0.275, 0.165], [0.262, 0.21], [0.236, 0.3], [0.226, 0.55], [0.262, 0.585], [0.266, 0.66], [0, 0.66]], S.body, 14, 0.018));
+  for (const [r, y] of [[0.25, 0.27], [0.232, 0.4], [0.27, 0.6], [0.27, 0.655]]) g.add(torus(r, 0.012, S.trim, 0, y, 0));
+  for (let i = 0; i < 6; i++) {
+    const d = new THREE.Group();
+    const w = archWin(0.06, 0.11, MAT.fireWin); w.position.set(0, 0.43, -0.233); w.rotation.y = Math.PI; d.add(w);
+    d.add(torus(0.033, 0.006, S.trim, 0, 0.505, -0.236, 0, 0, 0, Math.PI));
+    d.rotation.y = (i / 6) * TAU; g.add(d);
   }
-  // bridle, cheek straps, headplate, reins
-  h.add(torus(0.1, 0.012, S.trim, 0.22, 0.41, 0, 0, Math.PI / 2, 0.5));
-  h.add(torus(0.105, 0.011, S.trim, 0.05, 0.47, 0, 0, Math.PI / 2, -0.4));
-  h.add(torus(0.17, 0.016, S.trim, -0.03, 0.17, 0, 0, Math.PI / 2, 0.3));
-  h.add(ring(10, 0, 0, () => new THREE.Group()));
-  for (const z of [0.1, -0.1]) {
-    h.add(sph(0.024, S.gem, 0.07, 0.55, z * 1.12));
-    h.add(sph(0.03, MAT.eye, 0.12, 0.5, z * 1.2, 1, 0.75, 0.6));
-    h.add(sph(0.016, MAT.eye, 0.3, 0.39, z * 0.72));
-    h.add(taper([[0.22, 0.38, z], [0.1, 0.25, z * 1.2], [-0.04, 0.17, z * 1.4]], 0.007, 0.007, S.trim, 16, 6));
-  }
-  const plate = new THREE.Shape(); plate.moveTo(0, 0.05); plate.lineTo(0.03, 0); plate.lineTo(0, -0.06); plate.lineTo(-0.03, 0); plate.lineTo(0, 0.05);
-  const pg = new THREE.ExtrudeGeometry(plate, { depth: 0.01, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3 });
-  const pm = new THREE.Mesh(pg, S.trim); pm.position.set(0.14, 0.545, 0); pm.rotation.set(0, Math.PI / 2, -0.95); h.add(pm);
-  if (lanka) h.add(taper([[0.12, 0.6, 0], [0.17, 0.68, 0], [0.24, 0.73, 0]], 0.03, 0.004, SKIN.horn, 24, 12));
-  else { h.add(taper([[0.03, 0.66, 0], [0.0, 0.76, 0], [-0.07, 0.82, 0], [-0.14, 0.8, 0]], 0.022, 0.004, S.cloth, 24, 10)); h.add(sph(0.028, S.gem, 0.04, 0.645, 0)); }
-  g.add(h);
+  const KANG = new THREE.LatheGeometry(smoothPts([[0, 0], [0.034, 0], [0.034, 0.025], [0.022, 0.05], [0, 0.068]]), 16);
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; g.add(mesh(KANG, S.body, Math.cos(a) * 0.238, 0.66, Math.sin(a) * 0.238)); g.add(sph(0.008, S.trim, Math.cos(a) * 0.238, 0.732, Math.sin(a) * 0.238)); }
+  g.add(ribbed([[0, 0.66], [0.13, 0.665], [0.158, 0.72], [0.148, 0.79], [0.1, 0.86], [0.042, 0.91], [0.016, 0.95], [0, 0.98]], S.trim, 16, 0.035));
+  g.add(sph(0.02, S.gem, 0, 0.94, 0));
+  const fl = mesh(FLAME_GEO, MAT.flame, 0, 0.975, 0); fl.scale.set(0.05, 0.12, 0.05); g.add(fl);
   return g;
 }
-function makeGaja(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 1));
-  g.add(lathe([[0, 0.15], [0.23, 0.15], [0.2, 0.18], [0.17, 0.215], [0, 0.215]], S.trim, 64));
-  for (const x of [-0.09, 0.09]) for (const z of [-0.11, 0.11]) {
-    g.add(lathe([[0, 0.21], [0.058, 0.21], [0.052, 0.25], [0.05, 0.33], [0, 0.34]], S.body, 24));
-    g.add(torus(0.056, 0.01, S.trim, x, 0.235, z));
-    g.children.at(-2).position.set(x, 0, z);
-  }
-  g.add(sph(0.2, S.body, 0, 0.41, 0.03, 0.84, 0.78, 1.12));
-  g.add(sph(0.135, S.body, 0, 0.53, -0.2));
-  g.add(sph(0.06, S.body, 0, 0.6, -0.24, 1.6, 0.8, 1));
-  face(g, 0, 0.53, -0.2, 0.135, { ears: false, tilak: false });
-  g.add(taper([[0, 0.51, -0.31], [0, 0.44, -0.37], [0, 0.34, -0.38], [0, 0.26, -0.35], [0, 0.22, -0.3], [0, 0.235, -0.26]], 0.05, 0.016, S.body, 48, 14));
-  for (const t of [0.42, 0.36, 0.3]) g.add(torus(0.04 - (0.42 - t) * 0.12, 0.007, S.trim, 0, t, -0.37 + (0.42 - t) * 0.1, Math.PI / 2 - 0.3));
-  for (const s of [-1, 1]) {
-    g.add(taper([[s * 0.06, 0.45, -0.3], [s * 0.075, 0.38, -0.36], [s * 0.065, 0.36, -0.43], [s * 0.045, 0.39, -0.47]], 0.018, 0.003, SKIN.horn, 24, 10));
-    g.add(torus(0.019, 0.006, S.trim, s * 0.061, 0.44, -0.31, 0.6));
-    const ear = sph(0.12, S.body, s * 0.14, 0.53, -0.13, 0.2, 1, 0.95); ear.rotation.y = s * 0.35; g.add(ear);
-    const et = torus(0.115, 0.01, S.trim, s * 0.145, 0.53, -0.13, 0, Math.PI / 2 + s * 0.35, 0); et.scale.set(1, 1, 1); g.add(et);
-  }
-  // forehead plate (mukhapatta)
-  const mp = new THREE.Shape(); mp.moveTo(-0.06, 0.04); mp.lineTo(0.06, 0.04); mp.quadraticCurveTo(0.04, -0.06, 0, -0.12); mp.quadraticCurveTo(-0.04, -0.06, -0.06, 0.04);
-  const mpm = new THREE.Mesh(new THREE.ExtrudeGeometry(mp, { depth: 0.01, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 16 }), S.trim);
-  mpm.position.set(0, 0.6, -0.315); mpm.rotation.x = -0.35; g.add(mpm);
-  g.add(sph(0.026, S.gem, 0, 0.57, -0.335));
-  g.add(taper([[0, 0.42, 0.24], [0, 0.34, 0.27], [0, 0.26, 0.26]], 0.012, 0.005, S.body, 12, 8));
-  // caparison, howdah and parasol
-  const cloth = robe([[0, 0.5], [0.2, 0.5], [0.205, 0.45], [0.19, 0.42]], S.cloth, 16, 0.05, 0.5, 0.42); cloth.scale.set(1, 1, 1.25); cloth.position.set(0, 0.06, 0.04); g.add(cloth);
-  g.add(torus(0.19, 0.012, S.trim, 0, 0.48, 0.04)); g.children.at(-1).scale.set(1, 1.25, 1);
-  g.add(box(0.2, 0.07, 0.2, S.trim, 0, 0.6, 0.05));
-  for (const x of [-0.08, 0.08]) for (const z of [-0.03, 0.13]) g.add(cyl(0.008, 0.008, 0.13, S.trim, x, 0.7, z, 10));
-  g.add(lathe([[0, 0.76], [0.14, 0.765], [0.13, 0.79], [0.09, 0.83], [0.035, 0.87], [0.012, 0.93], [0, 0.96]], S.trim, 64)).children.at(-1).position.z = 0.05;
-  g.add(ring(14, 0.135, 0.755, () => sph(0.009, S.gem, 0, 0, 0))).children.at(-1).position.z = 0.05;
-  return g;
-}
+// Knight: Hanuman, who leapt across the ocean, with his gada and the mountain of herbs
 function makeHanuman(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 1));
-  g.add(robe([[0, 0.15], [0.27, 0.15], [0.235, 0.22], [0.19, 0.38], [0.16, 0.5], [0.15, 0.56]], S.body, 22, 0.06, 0.55, 0.15));
-  g.add(sph(0.16, SKIN.hanuman, 0, 0.66, 0, 1.12, 1.05, 0.85));
-  g.add(sph(0.075, SKIN.hanuman, -0.06, 0.7, -0.09, 1, 0.8, 0.7));
-  g.add(sph(0.075, SKIN.hanuman, 0.06, 0.7, -0.09, 1, 0.8, 0.7));
-  g.add(torus(0.162, 0.02, S.trim, 0, 0.53, 0));
-  g.add(sph(0.026, S.gem, 0, 0.53, -0.165));
-  g.add(torus(0.12, 0.016, S.trim, 0, 0.78, -0.02, Math.PI / 2 + 0.4));
-  g.add(ring(9, 0.11, 0, () => sph(0.016, S.gem, 0, 0, 0))).children.at(-1).rotation.x = 0.4;
-  g.children.at(-1).position.set(0, 0.755, -0.03);
-  g.add(torus(0.175, 0.012, S.trim, 0, 0.66, 0, Math.PI / 2 + 0.6, 0.5, 0));
-  for (const s of [-1, 1]) g.add(sph(0.06, S.trim, s * 0.17, 0.76, 0, 1, 0.55, 1));
-  g.add(sph(0.12, SKIN.hanuman, 0, 0.93, 0));
-  g.add(sph(0.075, SKIN.vanaraFace, 0, 0.9, -0.085, 1, 0.8, 0.8));
-  g.add(sph(0.09, SKIN.vanaraFace, 0, 0.955, -0.055, 1.05, 0.55, 0.75));
-  face(g, 0, 0.945, -0.02, 0.105, { gem: S.gem });
-  g.add(lathe([[0, 1.0], [0.118, 1.0], [0.112, 1.05], [0.095, 1.09], [0.1, 1.12], [0.075, 1.17], [0.05, 1.22], [0.055, 1.25], [0.03, 1.3], [0.012, 1.35], [0, 1.38]], S.trim, 64));
-  for (const y of [1.06, 1.14, 1.22]) g.add(ring(10, 0.1 - (y - 1.06) * 0.6, y, () => sph(0.009, S.gem, 0, 0, 0)));
-  g.add(sph(0.03, S.gem, 0, 1.06, -0.115));
-  // right hand: the gada
-  arm(g, SKIN.hanuman, [0.17, 0.74, 0], [0.27, 0.62, -0.04], 0.045);
+  const g = new THREE.Group(); g.add(pedestal(S, 1));
+  const f = figure(g, 0.8, 0.168);
+  f.add(dhoti(S.body, 1.05)); girdle(f, S.trim, 0.142, 0.55);
+  f.add(band([[0.13, 0.52, -0.06], [0.06, 0.5, -0.12], [-0.06, 0.52, -0.11], [-0.13, 0.55, -0.05]], 0.02, 0.02, 0.006, MAT.saffron, 24, 8));
+  chest(f, SKIN.hanuman, 1.15);
+  necklace(f, S.trim, S.gem, 0.08, 0.79);
+  f.add(sph(0.082, SKIN.hanuman, 0, 0.9, 0, 1, 1, 0.95));
+  f.add(sph(0.058, SKIN.vanaraFace, 0, 0.9, -0.042, 1.05, 0.9, 0.7));
+  f.add(sph(0.044, SKIN.vanaraFace, 0, 0.862, -0.066, 1.1, 0.75, 0.82));
+  visage(f, 0, 0.915, -0.012, 0.07, { gem: S.gem, tilak: true });
+  f.add(kirita(S.trim, 0.068, 0.16, 0.945));
+  f.add(sph(0.016, S.gem, 0, 0.97, -0.07));
+  f.add(taper([[0, 0.42, 0.11], [0, 0.34, 0.26], [0, 0.6, 0.34], [0, 0.95, 0.3], [0, 1.14, 0.18], [0, 1.12, 0.06], [0, 1.03, 0.08], [0, 1.04, 0.15]], 0.03, 0.012, SKIN.hanuman, 80));
+  limb(f, SKIN.hanuman, [[0.18, 0.77, 0], [0.27, 0.66, -0.02], [0.3, 0.56, -0.07]], 0.036, S.trim);
   const gada = new THREE.Group();
-  gada.add(cyl(0.018, 0.018, 0.56, S.trim, 0, 0, 0, 16));
-  gada.add(lathe([[0, 0.2], [0.05, 0.21], [0.095, 0.26], [0.1, 0.31], [0.08, 0.37], [0.04, 0.4], [0, 0.42]], S.trim, 64));
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; gada.add(taper([[Math.cos(a) * 0.05, 0.21, Math.sin(a) * 0.05], [Math.cos(a) * 0.1, 0.29, Math.sin(a) * 0.1], [Math.cos(a) * 0.04, 0.4, Math.sin(a) * 0.04]], 0.009, 0.005, S.trim, 12, 6)); }
-  gada.add(torus(0.1, 0.01, S.gem, 0, 0.3, 0));
-  gada.add(cone(0.024, 0.08, S.trim, 0, 0.46, 0));
-  gada.add(sph(0.035, S.trim, 0, -0.29, 0));
-  gada.position.set(0.29, 0.66, -0.06); gada.rotation.z = -0.15;
-  g.add(gada);
-  // left hand raised: Dronagiri, the mountain of healing herbs
-  arm(g, SKIN.hanuman, [-0.17, 0.76, 0], [-0.25, 1.0, -0.02], 0.045);
+  gada.add(cyl(0.014, 0.014, 0.46, S.trim, 0, 0.05, 0, 12));
+  gada.add(ribbed([[0, 0.24], [0.04, 0.25], [0.08, 0.3], [0.088, 0.35], [0.07, 0.41], [0.035, 0.44], [0, 0.45]], S.trim, 12, 0.07));
+  gada.add(torus(0.085, 0.008, S.gem, 0, 0.345, 0));
+  gada.add(lathe([[0, 0.44], [0.018, 0.45], [0.012, 0.49], [0, 0.52]], S.trim, 16));
+  gada.add(sph(0.026, S.trim, 0, -0.18, 0));
+  gada.position.set(0.3, 0.56, -0.07); gada.rotation.z = -0.12; f.add(gada);
+  limb(f, SKIN.hanuman, [[-0.18, 0.77, 0], [-0.29, 0.88, -0.01], [-0.27, 1.02, -0.02]], 0.036, S.trim);
   const mtn = new THREE.Group();
-  const rg = new THREE.IcosahedronGeometry(0.11, 2); const rp = rg.attributes.position; const rr = rng(4);
-  for (let i = 0; i < rp.count; i++) { const v = V3(rp.getX(i), rp.getY(i), rp.getZ(i)); const k = 1 + (rr() - 0.5) * 0.35 + Math.max(0, v.y) * 3; v.multiplyScalar(k); v.y = Math.max(v.y, -0.05); rp.setXYZ(i, v.x, v.y, v.z); }
-  rg.computeVertexNormals();
-  mtn.add(new THREE.Mesh(rg, MAT.rock));
-  for (let i = 0; i < 9; i++) { const a = rr() * TAU, r = 0.06 + rr() * 0.04; mtn.add(cone(0.025, 0.06, MAT.herb, Math.cos(a) * r, 0.02 + rr() * 0.08, Math.sin(a) * r, 0, 0, 6)); }
-  for (let i = 0; i < 5; i++) { const a = rr() * TAU; mtn.add(sph(0.012, MAT.glowHerb, Math.cos(a) * 0.08, 0.05 + rr() * 0.07, Math.sin(a) * 0.08)); }
-  mtn.position.set(-0.27, 1.1, -0.02);
-  g.add(mtn);
-  g.add(taper([[0, 0.3, 0.17], [0, 0.42, 0.31], [0, 0.72, 0.34], [0, 0.98, 0.3], [0, 1.12, 0.22], [0.02, 1.1, 0.13], [0.04, 1.03, 0.16]], 0.03, 0.012, SKIN.hanuman, 80));
+  const rg = new THREE.IcosahedronGeometry(0.1, 3), rp = rg.attributes.position, rr = rng(4);
+  for (let i = 0; i < rp.count; i++) { const v = V3(rp.getX(i), rp.getY(i), rp.getZ(i)); const k = 1 + Math.sin(v.x * 40 + v.z * 30) * 0.06 + Math.max(0, v.y) * 3.2; v.multiplyScalar(k); v.y = Math.max(v.y, -0.04); rp.setXYZ(i, v.x, v.y, v.z); }
+  rg.computeVertexNormals(); mtn.add(new THREE.Mesh(rg, MAT.rockS));
+  for (let i = 0; i < 9; i++) { const a = rr() * TAU, r = 0.055 + rr() * 0.04; mtn.add(cone(0.022, 0.055, MAT.herb, Math.cos(a) * r, 0.02 + rr() * 0.07, Math.sin(a) * r, 0, 0, 8)); }
+  for (let i = 0; i < 5; i++) { const a = rr() * TAU; mtn.add(sph(0.012, MAT.glowHerb, Math.cos(a) * 0.075, 0.05 + rr() * 0.06, Math.sin(a) * 0.075)); }
+  mtn.position.set(-0.27, 1.07, -0.02); f.add(mtn);
   return g;
 }
-function makeIndrajit(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 1));
-  // swirling storm-clouds at his feet (Meghanada, "voice of the clouds")
-  const rr = rng(12);
-  for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU, r = 0.27 + rr() * 0.03; g.add(sph(0.05 + rr() * 0.03, MAT.cloud, Math.cos(a) * r, 0.19 + rr() * 0.05, Math.sin(a) * r, 1.3, 0.8, 1.3)); }
-  g.add(robe([[0, 0.15], [0.27, 0.15], [0.235, 0.22], [0.19, 0.38], [0.16, 0.5], [0.15, 0.56]], S.body, 18, 0.06, 0.55, 0.15));
-  g.add(sph(0.165, S.body, 0, 0.66, 0, 1.15, 1.05, 0.85));
-  for (let i = 0; i < 4; i++) g.add(torus(0.17 - i * 0.008, 0.012, S.trim, 0, 0.58 + i * 0.05, 0));
-  g.add(sph(0.04, S.gem, 0, 0.7, -0.135, 1, 1, 0.5));
+// Knight: Kumbhakarna, Ravana's giant brother, pot-bellied and pot-eared, with a great spiked mace
+function makeKumbhakarna(S) {
+  const g = new THREE.Group(); g.add(pedestal(S, 1));
+  const f = figure(g, 0.8, 0.168);
+  f.add(dhoti(S.body, 1.22)); girdle(f, S.trim, 0.17, 0.53);
+  chest(f, SKIN.rakshasa, 1.35);
+  f.add(sph(0.16, SKIN.rakshasa, 0, 0.6, -0.04, 1.05, 0.95, 0.85));
+  girdle(f, S.trim, 0.16, 0.5);
+  necklace(f, S.trim, S.gem, 0.1, 0.8, -0.02, 0.5);
+  f.add(sph(0.1, SKIN.rakshasa, 0, 0.92, 0, 1.05, 1, 0.95));
+  f.add(sph(0.06, SKIN.rakshasa, 0, 0.875, -0.06, 1.25, 0.8, 0.9));
+  visage(f, 0, 0.94, 0, 0.095, { red: true, ears: false });
   for (const s of [-1, 1]) {
-    g.add(sph(0.075, S.trim, s * 0.2, 0.76, 0, 1, 0.6, 1));
-    g.add(ring(5, 0.06, 0, () => cone(0.012, 0.05, S.trim, 0, 0, 0, 0, 0, 8))).children.at(-1).position.set(s * 0.2, 0.8, 0);
+    const ear = sph(0.06, SKIN.rakshasa, s * 0.105, 0.93, 0.005, 0.35, 1.25, 0.95); f.add(ear);
+    f.add(sph(0.02, S.trim, s * 0.11, 0.86, 0.005));
+    f.add(taper([[s * 0.03, 0.85, -0.1], [s * 0.04, 0.89, -0.115], [s * 0.035, 0.92, -0.11]], 0.012, 0.003, SKIN.horn, 12, 8));
   }
-  const cape = mesh(new THREE.CylinderGeometry(0.21, 0.29, 0.62, 48, 1, true, -Math.PI / 2, Math.PI), S.cloth, 0, 0.46, 0.03);
-  const cp = cape.geometry.attributes.position;
-  for (let i = 0; i < cp.count; i++) { const x = cp.getX(i), y = cp.getY(i), z = cp.getZ(i), w = (0.31 - y) / 0.62; const k = 1 + Math.sin(Math.atan2(x, z) * 9) * 0.06 * w; cp.setXYZ(i, x * k, y, z * k); }
-  cape.geometry.computeVertexNormals();
-  cape.material = S.cloth.clone(); cape.material.side = THREE.DoubleSide; g.add(cape);
-  g.add(sph(0.112, SKIN.rakshasa, 0, 0.93, 0));
-  face(g, 0, 0.93, 0, 0.11, { red: true, gem: S.gem, tilak: false });
-  g.add(sph(0.08, SKIN.rakshasa, 0, 0.89, -0.05, 1.1, 0.6, 0.9));
-  g.add(cyl(0.112, 0.118, 0.08, S.trim, 0, 1.03, 0, 48));
-  g.add(torus(0.115, 0.01, S.gem, 0, 1.0, 0));
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * TAU, h = i % 2 ? 0.13 : 0.18;
-    g.add(cone(0.024, h, S.trim, Math.sin(a) * 0.095, 1.07 + h / 2, -Math.cos(a) * 0.095, -Math.cos(a) * 0.28, -Math.sin(a) * 0.28, 12));
-  }
-  g.add(cone(0.03, 0.22, S.trim, 0, 1.18, 0, 0, 0, 16));
-  g.add(sph(0.03, S.gem, 0, 1.04, -0.12));
-  arm(g, SKIN.rakshasa, [0.19, 0.74, 0], [0.28, 0.62, -0.04], 0.045);
-  const tri = new THREE.Group();
-  tri.add(cyl(0.014, 0.014, 0.86, S.trim, 0, 0, 0, 12));
-  for (const y of [-0.2, 0, 0.2]) tri.add(torus(0.017, 0.006, S.trim, 0, y, 0));
-  tri.add(lathe([[0, 0.38], [0.03, 0.39], [0.036, 0.42], [0.02, 0.45], [0, 0.46]], S.trim, 24));
-  tri.add(taper([[0, 0.43, 0], [0, 0.52, 0], [0, 0.6, 0]], 0.02, 0.002, MAT.steel, 12, 10));
-  for (const s of [-1, 1]) tri.add(taper([[0, 0.43, 0], [s * 0.08, 0.44, 0], [s * 0.1, 0.5, 0], [s * 0.075, 0.57, 0]], 0.013, 0.002, MAT.steel, 20, 8));
-  tri.add(sph(0.022, S.gem, 0, 0.415, -0.03));
-  tri.add(taper([[0, 0.36, 0], [0.04, 0.32, -0.01], [0.03, 0.22, -0.02]], 0.008, 0.004, S.cloth, 12, 6));
-  tri.position.set(0.3, 0.66, -0.06);
-  g.add(tri);
-  arm(g, SKIN.rakshasa, [-0.19, 0.74, 0], [-0.24, 0.55, -0.06], 0.045);
+  f.add(lathe([[0, 0], [0.075, 0], [0.078, 0.03], [0.06, 0.05], [0.064, 0.07], [0.03, 0.1], [0, 0.11]], S.trim, 32)).children.at(-1).position.y = 0.975;
+  limb(f, SKIN.rakshasa, [[0.22, 0.77, 0], [0.32, 0.66, -0.02], [0.3, 0.56, -0.09]], 0.045, S.trim);
+  limb(f, SKIN.rakshasa, [[-0.22, 0.77, 0], [-0.27, 0.64, -0.06], [-0.14, 0.6, -0.17]], 0.045, S.trim);
+  const mace = new THREE.Group();
+  mace.add(taper([[0, -0.08, 0], [0, 0.2, 0], [0, 0.42, 0]], 0.018, 0.03, S.trim, 16, 12));
+  mace.add(ribbed([[0, 0.36], [0.06, 0.38], [0.1, 0.45], [0.1, 0.5], [0.07, 0.56], [0, 0.58]], S.body, 10, 0.06));
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU, y = 0.44 + (i % 2) * 0.06, c = cone(0.016, 0.06, S.trim, Math.cos(a) * 0.1, y, Math.sin(a) * 0.1, 0, 0, 8); c.rotation.set(0, -a, -Math.PI / 2); mace.add(c); }
+  mace.add(cone(0.02, 0.07, S.trim, 0, 0.6, 0, 0, 0, 10));
+  mace.position.set(0.3, 0.56, -0.09); mace.rotation.set(-0.5, 0, -0.08); f.add(mace);
   return g;
 }
-function makeRama(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 1.06));
-  g.add(robe([[0, 0.16], [0.285, 0.16], [0.245, 0.24], [0.2, 0.4], [0.165, 0.54], [0.155, 0.6]], S.body, 26, 0.055, 0.58, 0.16));
-  g.add(robe([[0, 0.5], [0.19, 0.5], [0.2, 0.42], [0.215, 0.34]], MAT.saffron, 18, 0.06, 0.5, 0.34));
-  g.add(torus(0.17, 0.02, S.trim, 0, 0.53, 0));
-  g.add(sph(0.028, S.gem, 0, 0.53, -0.175));
-  g.add(taper([[0.02, 0.5, -0.17], [0.03, 0.4, -0.2], [0.02, 0.3, -0.22]], 0.018, 0.012, MAT.saffron, 12, 8));
-  g.add(sph(0.155, SKIN.rama, 0, 0.7, 0, 1.12, 1.15, 0.85));
-  g.add(torus(0.18, 0.016, MAT.saffron, 0, 0.7, 0, Math.PI / 2 + 0.6, 0.5, 0));
-  g.add(torus(0.128, 0.022, S.trim, 0, 0.84, -0.015, Math.PI / 2 + 0.35));
-  g.add(ring(11, 0.12, 0, (a) => sph(a > Math.PI ? 0.02 : 0.014, S.gem, 0, 0, 0))).children.at(-1).rotation.x = 0.35;
-  g.children.at(-1).position.set(0, 0.81, -0.03);
-  g.add(sph(0.04, S.gem, 0, 0.75, -0.14, 1, 1.3, 0.6));
-  for (const s of [-1, 1]) g.add(sph(0.065, S.trim, s * 0.17, 0.83, 0, 1, 0.55, 1));
-  g.add(sph(0.122, SKIN.rama, 0, 1.03, 0));
-  face(g, 0, 1.03, 0, 0.122, { gem: S.gem, mouth: MAT.tilak });
-  // the tall crown (kirita mukuta)
-  g.add(lathe([[0, 1.1], [0.122, 1.1], [0.118, 1.15], [0.1, 1.2], [0.106, 1.24], [0.085, 1.3], [0.07, 1.38], [0.075, 1.42], [0.05, 1.5], [0.03, 1.57], [0.034, 1.6], [0.014, 1.66], [0, 1.72]], S.trim, 72));
-  for (const y of [1.14, 1.25, 1.4]) g.add(ring(12, 0.112 - (y - 1.14) * 0.24, y, () => sph(0.01, S.gem, 0, 0, 0)));
-  g.add(sph(0.036, S.gem, 0, 1.2, -0.11));
-  for (const s of [-1, 1]) g.add(taper([[s * 0.11, 1.16, 0], [s * 0.18, 1.2, 0.02], [s * 0.2, 1.3, 0.04], [s * 0.16, 1.36, 0.04]], 0.018, 0.004, S.trim, 24, 8));
-  // halo (Suryavansha sun): spins on its own
-  const halo = new THREE.Group();
-  halo.add(torus(0.25, 0.012, MAT.halo, 0, 0, 0, 0));
-  halo.add(torus(0.19, 0.006, MAT.halo, 0, 0, 0, 0));
-  for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU, L = i % 2 ? 0.05 : 0.08; const r = cone(0.01, L, MAT.halo, Math.sin(a) * (0.26 + L / 2), Math.cos(a) * (0.26 + L / 2), 0, 0, -a, 6); halo.add(r); }
-  halo.position.set(0, 1.12, 0.17); halo.userData.spin = true; halo.userData.noMerge = true;
-  g.add(halo);
-  // quiver of arrows on the back
+// Bishop: Lakshmana, Rama's loyal brother, with his bow and a tall pointed crown
+function makeLakshmana(S) {
+  const g = new THREE.Group(); g.add(pedestal(S, 1));
+  const f = figure(g, 0.86, 0.168);
+  f.add(dhoti(S.body)); girdle(f, S.trim, 0.134, 0.55);
+  chest(f, SKIN.human, 1);
+  f.add(band([[0.12, 0.54, -0.07], [0.02, 0.66, -0.1], [-0.1, 0.77, -0.06], [-0.15, 0.79, 0.02], [-0.1, 0.72, 0.09], [0.02, 0.62, 0.1], [0.12, 0.54, 0.06]], 0.024, 0.024, 0.006, MAT.saffron, 48, 8));
+  necklace(f, S.trim, S.gem, 0.075, 0.79);
+  f.add(sph(0.074, SKIN.human, 0, 0.91, 0, 0.92, 1.05, 0.95));
+  visage(f, 0, 0.91, 0, 0.074, { gem: S.gem, tilak: true, skin: SKIN.human });
+  f.add(kirita(S.trim, 0.068, 0.3, 0.955));
+  f.add(sph(0.017, S.gem, 0, 0.99, -0.07));
+  limb(f, SKIN.human, [[-0.16, 0.77, 0], [-0.23, 0.66, -0.02], [-0.32, 0.63, -0.08]], 0.03, S.trim);
+  f.add(taper([[-0.27, 0.98, -0.09], [-0.32, 0.9, -0.09], [-0.345, 0.78, -0.09], [-0.335, 0.63, -0.09], [-0.345, 0.48, -0.09], [-0.32, 0.36, -0.09], [-0.27, 0.28, -0.09]], 0.012, 0.012, S.trim, 48, 8));
+  f.add(cyl(0.003, 0.003, 0.7, S.trim, -0.27, 0.63, -0.09, 6));
+  limb(f, SKIN.human, [[0.16, 0.77, 0], [0.22, 0.64, 0.01], [0.24, 0.53, -0.04]], 0.03, S.trim);
+  f.add(cyl(0.005, 0.005, 0.42, S.trim, 0.24, 0.6, -0.045, 6));
+  f.add(cone(0.014, 0.05, S.trim, 0.24, 0.835, -0.045, 0, 0, 8));
   const q = new THREE.Group();
-  q.add(lathe([[0, -0.16], [0.04, -0.15], [0.045, 0.1], [0.05, 0.14], [0, 0.14]], S.cloth, 24));
-  for (const y of [-0.1, 0.0, 0.12]) q.add(torus(0.046, 0.007, S.trim, 0, y, 0));
-  for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; q.add(cyl(0.004, 0.004, 0.1, S.trim, Math.cos(a) * 0.022, 0.18, Math.sin(a) * 0.022, 6)); q.add(cone(0.012, 0.04, MAT.saffron, Math.cos(a) * 0.022, 0.24, Math.sin(a) * 0.022, 0, 0, 4)); }
-  q.position.set(0.07, 0.72, 0.15); q.rotation.z = -0.4;
-  g.add(q);
-  // left hand: the great bow Kodanda, recurved
-  arm(g, SKIN.rama, [-0.17, 0.82, 0], [-0.28, 0.74, -0.06], 0.045);
-  const bow = taper([[-0.3, 1.2, -0.08], [-0.36, 1.08, -0.07], [-0.4, 0.92, -0.06], [-0.39, 0.74, -0.06], [-0.4, 0.56, -0.06], [-0.36, 0.4, -0.07], [-0.3, 0.3, -0.08]], 0.02, 0.02, S.trim, 64, 10);
-  g.add(bow);
-  for (const [x, y] of [[-0.3, 1.2], [-0.3, 0.3]]) g.add(taper([[x, y, -0.08], [x + 0.03, y + (y > 0.7 ? 0.03 : -0.03), -0.08], [x + 0.025, y + (y > 0.7 ? 0.06 : -0.06), -0.08]], 0.014, 0.004, S.trim, 10, 8));
-  g.add(cyl(0.0035, 0.0035, 0.9, S.trim, -0.3, 0.75, -0.08, 6));
-  g.add(torus(0.03, 0.012, S.gem, -0.39, 0.74, -0.06));
-  arm(g, SKIN.rama, [0.17, 0.82, 0], [0.24, 0.6, -0.05], 0.045);
+  q.add(lathe([[0, -0.13], [0.035, -0.12], [0.04, 0.09], [0.044, 0.12], [0, 0.12]], S.cloth, 20));
+  for (let i = 0; i < 4; i++) { const a = (i / 4) * TAU; q.add(cone(0.011, 0.04, MAT.saffron, Math.cos(a) * 0.018, 0.17, Math.sin(a) * 0.018, 0, 0, 4)); }
+  q.position.set(0.06, 0.7, 0.12); q.rotation.z = -0.45; f.add(q);
   return g;
 }
+// Bishop: Indrajit (Meghanada), Ravana's son, master of the clouds, with his trident
+function makeIndrajit(S) {
+  const g = new THREE.Group(); g.add(pedestal(S, 1));
+  const rr = rng(12);
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU, r = 0.25 + rr() * 0.03; g.add(sph(0.05 + rr() * 0.025, MAT.cloud, Math.cos(a) * r, 0.19 + rr() * 0.04, Math.sin(a) * r, 1.3, 0.75, 1.3)); }
+  const f = figure(g, 0.86, 0.168);
+  f.add(dhoti(S.body)); girdle(f, S.trim, 0.134, 0.55);
+  chest(f, SKIN.rakshasa, 1.05);
+  f.add(oval([[0, 0.6], [0.13, 0.6], [0.14, 0.68], [0.16, 0.74], [0.14, 0.775], [0.085, 0.808], [0.048, 0.826], [0, 0.83]], S.body, 0.72));
+  for (const y of [0.63, 0.69, 0.745]) { const t = torus(y < 0.7 ? 0.137 : 0.15, 0.007, S.trim, 0, y, 0); t.scale.set(1, 0.72, 1); f.add(t); }
+  f.add(band([[0.16, 0.78, 0.0], [0.13, 0.62, 0.11], [0.0, 0.4, 0.17], [-0.13, 0.62, 0.11], [-0.16, 0.78, 0.0]], 0.05, 0.05, 0.006, S.cloth, 40, 8));
+  f.add(sph(0.074, SKIN.rakshasa, 0, 0.91, 0, 0.92, 1.05, 0.95));
+  visage(f, 0, 0.91, 0, 0.074, { red: true, gem: S.gem, skin: SKIN.rakshasa });
+  f.add(cyl(0.068, 0.072, 0.05, S.trim, 0, 0.975, 0, 32));
+  for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU, h = i % 2 ? 0.08 : 0.12; f.add(cone(0.016, h, S.trim, Math.sin(a) * 0.058, 1.0 + h / 2, -Math.cos(a) * 0.058, -Math.cos(a) * 0.25, -Math.sin(a) * 0.25, 10)); }
+  f.add(cone(0.022, 0.2, S.trim, 0, 1.1, 0, 0, 0, 16));
+  f.add(sph(0.017, S.gem, 0, 0.975, -0.072));
+  limb(f, SKIN.rakshasa, [[0.17, 0.77, 0], [0.25, 0.66, -0.02], [0.28, 0.56, -0.07]], 0.032, S.trim);
+  const tri = new THREE.Group();
+  tri.add(cyl(0.011, 0.011, 0.86, S.trim, 0, 0.08, 0, 12));
+  tri.add(lathe([[0, 0.48], [0.026, 0.49], [0.03, 0.52], [0.016, 0.545], [0, 0.55]], S.trim, 20));
+  tri.add(taper([[0, 0.53, 0], [0, 0.62, 0], [0, 0.7, 0]], 0.017, 0.002, MAT.steel, 12, 10));
+  for (const s of [-1, 1]) tri.add(taper([[0, 0.53, 0], [s * 0.07, 0.54, 0], [s * 0.088, 0.6, 0], [s * 0.066, 0.66, 0]], 0.011, 0.002, MAT.steel, 20, 8));
+  tri.position.set(0.28, 0.56, -0.07); f.add(tri);
+  limb(f, SKIN.rakshasa, [[-0.17, 0.77, 0], [-0.22, 0.64, 0], [-0.19, 0.54, -0.05]], 0.032, S.trim);
+  return g;
+}
+// Queen: Sita, holding a lotus, in a saree with a long braid
+function makeSita(S) {
+  const g = new THREE.Group(); g.add(pedestal(S, 1));
+  const f = figure(g, 1.0, 0.168);
+  f.add(saree(S.body));
+  for (const y of [0.025, 0.05]) { const t = torus(0.246 - y * 0.6, 0.006, S.trim, 0, y, 0); t.scale.set(1, 0.8, 1); f.add(t); }
+  girdle(f, S.trim, 0.13, 0.585);
+  f.add(oval([[0, 0.6], [0.108, 0.6], [0.102, 0.64], [0.115, 0.7], [0.13, 0.745], [0.135, 0.775], [0.1, 0.805], [0.05, 0.825], [0.034, 0.84], [0.032, 0.865], [0, 0.87]], SKIN.human, 0.7));
+  f.add(oval([[0, 0.68], [0.12, 0.68], [0.133, 0.73], [0.139, 0.77], [0.112, 0.796], [0, 0.8]], MAT.saffron, 0.72));
+  f.add(band([[0.12, 0.6, -0.08], [0.03, 0.68, -0.11], [-0.07, 0.76, -0.09], [-0.13, 0.8, -0.01], [-0.12, 0.76, 0.08], [-0.13, 0.6, 0.13], [-0.15, 0.42, 0.15]], 0.035, 0.06, 0.007, MAT.saffron, 56, 8));
+  necklace(f, S.trim, S.gem, 0.065, 0.8, -0.01, 0.5);
+  f.add(sph(0.068, SKIN.human, 0, 0.91, 0, 0.92, 1.05, 0.95));
+  f.add(sph(0.071, MAT.hair, 0, 0.918, 0.012, 0.95, 1.04, 0.95));
+  f.add(sph(0.04, MAT.hair, 0, 0.9, 0.075));
+  f.add(taper([[0, 0.88, 0.08], [0, 0.78, 0.1], [0, 0.62, 0.12], [0, 0.48, 0.15]], 0.022, 0.01, MAT.hair, 32, 10));
+  f.add(sph(0.012, S.trim, 0, 0.47, 0.15));
+  visage(f, 0, 0.905, 0, 0.068, { gem: S.gem, tilak: true, skin: SKIN.human });
+  f.add(kirita(S.trim, 0.058, 0.16, 0.95, 0.004));
+  f.add(sph(0.014, S.gem, 0, 0.965, -0.064));
+  limb(f, SKIN.human, [[0.13, 0.77, 0], [0.18, 0.66, 0.0], [0.13, 0.7, -0.11]], 0.026, S.trim);
+  const lt = lotus(0.07); lt.position.set(0.12, 0.72, -0.14); lt.rotation.x = -0.25; f.add(lt);
+  f.add(taper([[0.13, 0.69, -0.12], [0.13, 0.62, -0.13], [0.14, 0.5, -0.13]], 0.005, 0.004, MAT.herb, 12, 6));
+  limb(f, SKIN.human, [[-0.13, 0.77, 0], [-0.17, 0.64, 0.01], [-0.17, 0.52, -0.02]], 0.026, S.trim);
+  prabha(f, S.trim, 0.15, 0.93, 0.1);
+  return g;
+}
+// Queen: Mandodari, Ravana's wise queen, carrying a golden lamp
+function makeMandodari(S) {
+  const g = new THREE.Group(); g.add(pedestal(S, 1));
+  const f = figure(g, 1.0, 0.168);
+  f.add(saree(S.body));
+  for (const y of [0.025, 0.05]) { const t = torus(0.246 - y * 0.6, 0.006, S.trim, 0, y, 0); t.scale.set(1, 0.8, 1); f.add(t); }
+  girdle(f, S.trim, 0.13, 0.585);
+  f.add(oval([[0, 0.6], [0.108, 0.6], [0.102, 0.64], [0.115, 0.7], [0.13, 0.745], [0.135, 0.775], [0.1, 0.805], [0.05, 0.825], [0.034, 0.84], [0.032, 0.865], [0, 0.87]], SKIN.human, 0.7));
+  f.add(oval([[0, 0.68], [0.12, 0.68], [0.133, 0.73], [0.139, 0.77], [0.112, 0.796], [0, 0.8]], S.cloth, 0.72));
+  f.add(band([[0.12, 0.6, -0.08], [0.03, 0.68, -0.11], [-0.07, 0.76, -0.09], [-0.13, 0.8, -0.01], [-0.12, 0.76, 0.08], [-0.13, 0.6, 0.13], [-0.15, 0.42, 0.15]], 0.035, 0.06, 0.007, S.cloth, 56, 8));
+  necklace(f, S.trim, S.gem, 0.065, 0.8, -0.01, 0.5);
+  necklace(f, S.trim, S.gem, 0.08, 0.77, -0.005, 0.6);
+  f.add(sph(0.068, SKIN.human, 0, 0.91, 0, 0.92, 1.05, 0.95));
+  f.add(sph(0.071, MAT.hair, 0, 0.918, 0.012, 0.95, 1.04, 0.95));
+  f.add(sph(0.045, MAT.hair, 0, 0.92, 0.075));
+  visage(f, 0, 0.905, 0, 0.068, { gem: S.gem, tilak: true, skin: SKIN.human });
+  f.add(kirita(S.trim, 0.064, 0.26, 0.95, 0.004));
+  for (const s of [-1, 1]) f.add(taper([[s * 0.06, 0.97, 0], [s * 0.1, 1.0, 0.01], [s * 0.11, 1.06, 0.02], [s * 0.085, 1.1, 0.02]], 0.012, 0.003, S.trim, 20, 8));
+  f.add(sph(0.016, S.gem, 0, 0.975, -0.068));
+  limb(f, SKIN.human, [[0.13, 0.77, 0], [0.19, 0.66, -0.01], [0.13, 0.67, -0.12]], 0.026, S.trim);
+  limb(f, SKIN.human, [[-0.13, 0.77, 0], [-0.19, 0.66, -0.01], [-0.11, 0.65, -0.12]], 0.026, S.trim);
+  const lamp = new THREE.Group();
+  lamp.add(lathe([[0, -0.02], [0.03, -0.018], [0.05, 0.0], [0.058, 0.02], [0.05, 0.024], [0.03, 0.012], [0, 0.012]], S.trim, 32));
+  lamp.add(lathe([[0, -0.06], [0.022, -0.06], [0.012, -0.04], [0.016, -0.02], [0, -0.018]], S.trim, 20));
+  const fl = mesh(FLAME_GEO, MAT.flame, 0.0, 0.015, 0); fl.scale.set(0.02, 0.06, 0.02); lamp.add(fl);
+  lamp.position.set(0.01, 0.71, -0.15); f.add(lamp);
+  prabha(f, S.trim, 0.16, 0.95, 0.1);
+  return g;
+}
+// King: Rama of Ayodhya, blue-skinned, with the great bow Kodanda and a sun halo
+function makeRama(S) {
+  const g = new THREE.Group(); g.add(pedestal(S, 1.06));
+  const f = figure(g, 1.06, 0.18);
+  f.add(dhoti(MAT.saffron)); girdle(f, S.trim, 0.134, 0.55);
+  f.add(robe([[0, 0.56], [0.15, 0.56], [0.158, 0.48], [0.17, 0.38]], S.body, 18, 0.05, 0.56, 0.38)).children.at(-1).scale.z = 0.8;
+  chest(f, SKIN.rama, 1.05);
+  f.add(band([[0.13, 0.54, -0.07], [0.02, 0.66, -0.1], [-0.1, 0.77, -0.06], [-0.16, 0.79, 0.02], [-0.1, 0.72, 0.09], [0.02, 0.62, 0.1], [0.13, 0.54, 0.06]], 0.026, 0.026, 0.006, S.body, 48, 8));
+  necklace(f, S.trim, S.gem, 0.078, 0.79);
+  necklace(f, S.trim, S.gem, 0.1, 0.75, -0.005, 0.55);
+  f.add(sph(0.074, SKIN.rama, 0, 0.91, 0, 0.92, 1.05, 0.95));
+  visage(f, 0, 0.91, 0, 0.074, { gem: S.gem, tilak: true, skin: SKIN.rama });
+  f.add(kirita(S.trim, 0.074, 0.36, 0.955));
+  for (const y of [0.99, 1.06, 1.15]) f.add(ring(10, 0.07 - (y - 0.99) * 0.25, y, () => sph(0.006, S.gem, 0, 0, 0)));
+  f.add(sph(0.02, S.gem, 0, 1.0, -0.074));
+  prabha(f, MAT.halo, 0.2, 1.0, 0.11, 17);
+  limb(f, SKIN.rama, [[-0.17, 0.77, 0], [-0.25, 0.66, -0.02], [-0.35, 0.65, -0.08]], 0.032, S.trim);
+  f.add(taper([[-0.28, 1.1, -0.08], [-0.335, 1.0, -0.08], [-0.375, 0.84, -0.08], [-0.36, 0.65, -0.08], [-0.375, 0.46, -0.08], [-0.335, 0.3, -0.08], [-0.28, 0.2, -0.08]], 0.015, 0.015, S.trim, 64, 10));
+  for (const [y, d] of [[1.1, 1], [0.2, -1]]) f.add(taper([[-0.28, y, -0.08], [-0.255, y + d * 0.025, -0.08], [-0.262, y + d * 0.05, -0.08]], 0.012, 0.004, S.trim, 10, 8));
+  f.add(cyl(0.0032, 0.0032, 0.9, S.trim, -0.28, 0.65, -0.08, 6));
+  f.add(torus(0.024, 0.01, S.gem, -0.362, 0.65, -0.08));
+  limb(f, SKIN.rama, [[0.17, 0.77, 0], [0.23, 0.63, 0.01], [0.25, 0.52, -0.04]], 0.032, S.trim);
+  f.add(cyl(0.005, 0.005, 0.46, S.trim, 0.25, 0.6, -0.045, 6));
+  f.add(cone(0.015, 0.055, S.trim, 0.25, 0.855, -0.045, 0, 0, 8));
+  for (let i = 0; i < 3; i++) { const fe = mesh(new THREE.PlaneGeometry(0.03, 0.05), MAT.saffron, 0.25, 0.39, -0.045); fe.rotation.y = (i / 3) * Math.PI; f.add(fe); }
+  const q = new THREE.Group();
+  q.add(lathe([[0, -0.15], [0.04, -0.14], [0.045, 0.1], [0.05, 0.13], [0, 0.13]], S.cloth, 20));
+  for (const y of [-0.09, 0.0, 0.1]) q.add(torus(0.046, 0.006, S.trim, 0, y, 0));
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; q.add(cone(0.012, 0.045, MAT.saffron, Math.cos(a) * 0.02, 0.19, Math.sin(a) * 0.02, 0, 0, 4)); }
+  q.position.set(0.07, 0.7, 0.13); q.rotation.z = -0.4; f.add(q);
+  return g;
+}
+// King: Ravana, the ten-headed lord of Lanka, with the moon-sword Chandrahas
 function makeRavana(S) {
-  const g = new THREE.Group();
-  g.add(base(S, 1.06));
-  g.add(robe([[0, 0.16], [0.285, 0.16], [0.25, 0.24], [0.205, 0.4], [0.175, 0.54], [0.165, 0.6]], S.body, 20, 0.06, 0.58, 0.16));
-  g.add(sph(0.175, S.body, 0, 0.7, 0, 1.18, 1.1, 0.85));
-  for (let i = 0; i < 5; i++) g.add(torus(0.18 - i * 0.006, 0.012, S.trim, 0, 0.55 + i * 0.045, 0));
-  const plate = lathe([[0, -0.05], [0.07, -0.04], [0.09, 0.02], [0.06, 0.08], [0, 0.1]], S.trim, 32); plate.scale.set(1, 1, 0.3); plate.position.set(0, 0.72, -0.14); g.add(plate);
-  g.add(sph(0.045, S.gem, 0, 0.74, -0.17, 1, 1.2, 0.5));
-  for (const s of [-1, 1]) {
-    g.add(sph(0.09, S.trim, s * 0.23, 0.83, 0, 1, 0.55, 1));
-    g.add(ring(6, 0.07, 0, () => cone(0.014, 0.06, S.trim, 0, 0, 0, 0, 0, 8))).children.at(-1).position.set(s * 0.23, 0.87, 0);
-  }
-  // prabhavali: a golden fan of rays behind the heads
-  for (let i = 0; i < 15; i++) {
-    const t = (i - 7) / 7, a = t * 1.3;
-    g.add(taper([[Math.sin(a) * 0.22, 1.03 + Math.cos(a) * 0.08, 0.14], [Math.sin(a) * 0.46, 1.03 + Math.cos(a) * 0.3, 0.2]], 0.014, 0.002, S.trim, 6, 6));
-  }
-  // the ten heads, fanned in an arc
-  const yoke = [];
-  for (let i = 0; i < 10; i++) {
-    const t = (i - 4.5) / 4.5, th = t * 1.2, at = Math.abs(t);
-    const x = 0.34 * Math.sin(th), z = 0.2 * (1 - Math.cos(th)), y = 1.07 - 0.05 * at * at;
-    const r = 0.088 - 0.026 * at;
-    const head = new THREE.Group();
-    head.add(sph(r, SKIN.rakshasa, 0, 0, 0));
-    head.add(sph(r * 0.6, SKIN.rakshasa, 0, -r * 0.4, -r * 0.55, 1.1, 0.7, 0.9));
-    face(head, 0, 0, 0, r, { red: true, gem: S.gem, tilak: false });
-    head.add(cyl(r * 0.95, r, r * 0.5, S.trim, 0, r * 0.75, 0, 24));
-    head.add(cone(r * 0.75, r * 1.7, S.trim, 0, r * 1.8, 0, 0, 0, 16));
-    for (const s of [-1, 1]) head.add(cone(r * 0.2, r * 0.9, S.trim, s * r * 0.7, r * 1.3, 0, 0, -s * 0.5, 8));
-    head.add(sph(r * 0.2, S.gem, 0, r * 0.75, -r * 0.95));
-    for (const s of [-1, 1]) head.add(taper([[s * r * 0.3, -r * 0.6, -r * 0.7], [s * r * 0.5, -r * 0.8, -r * 0.6], [s * r * 0.55, -r * 1.0, -r * 0.45]], r * 0.09, r * 0.02, S.trim, 8, 6));
-    head.position.set(x, y, z); head.rotation.y = -th * 0.35;
-    g.add(head);
-    yoke.push([x, y - r * 0.9, z]);
-  }
-  g.add(taper(yoke, 0.022, 0.022, S.trim, 60, 10));
-  g.add(cyl(0.07, 0.09, 0.08, S.trim, 0, 0.97, 0, 32));
-  // Chandrahas: the moon-curved sword
+  const g = new THREE.Group(); g.add(pedestal(S, 1.06));
+  const f = figure(g, 1.06, 0.18);
+  f.add(dhoti(S.body, 1.08)); girdle(f, S.trim, 0.144, 0.55);
+  chest(f, SKIN.rakshasa, 1.2);
+  f.add(oval([[0, 0.6], [0.15, 0.6], [0.165, 0.68], [0.19, 0.745], [0.165, 0.782], [0.1, 0.812], [0.055, 0.83], [0, 0.835]], S.body, 0.72));
+  for (const y of [0.63, 0.69, 0.755]) { const t = torus(y < 0.7 ? 0.157 : 0.178, 0.007, S.trim, 0, y, 0); t.scale.set(1, 0.72, 1); f.add(t); }
+  necklace(f, S.trim, S.gem, 0.09, 0.79, -0.01, 0.5);
+  for (const s of [-1, 1]) f.add(sph(0.06, S.trim, s * 0.19, 0.775, 0, 1, 0.55, 1));
+  f.add(band([[0.2, 0.79, 0.0], [0.16, 0.62, 0.12], [0.0, 0.3, 0.19], [-0.16, 0.62, 0.12], [-0.2, 0.79, 0.0]], 0.06, 0.07, 0.006, S.cloth, 40, 8));
+  prabha(f, S.trim, 0.4, 1.0, 0.16, 15);
+  // the ten heads, stacked 5 + 4 + 1 like a temple of faces
+  const HEADS = [[-0.28, 0, 0.05, 0.06], [-0.14, 0, 0.015, 0.064], [0, 0, 0, 0.07], [0.14, 0, 0.015, 0.064], [0.28, 0, 0.05, 0.06],
+    [-0.21, 0.125, 0.07, 0.055], [-0.07, 0.13, 0.05, 0.058], [0.07, 0.13, 0.05, 0.058], [0.21, 0.125, 0.07, 0.055], [0, 0.25, 0.08, 0.055]];
+  HEADS.forEach(([x, dy, z, r], i) => {
+    const h = new THREE.Group();
+    h.add(sph(r, SKIN.rakshasa, 0, 0, 0, 0.95, 1.05, 0.95));
+    visage(h, 0, 0, 0, r, { red: true, gem: S.gem, skin: SKIN.rakshasa });
+    if (i === 9) h.add(kirita(S.trim, r * 0.95, r * 2.6, r * 0.5));
+    else { const c = torus(r * 0.93, r * 0.12, S.trim, 0, r * 0.55, 0); c.scale.set(1, 1, 1); h.add(c); h.add(cone(r * 0.25, r * 0.6, S.trim, 0, r * 1.0, 0, 0, 0, 10)); }
+    h.position.set(x, 0.91 + dy, z); h.rotation.y = -x * 0.8; f.add(h);
+  });
   const sw = new THREE.Group();
-  const bs = new THREE.Shape(); bs.moveTo(0.012, 0); bs.quadraticCurveTo(0.1, 0.3, 0.03, 0.62); bs.quadraticCurveTo(0.02, 0.35, -0.025, 0); bs.lineTo(0.012, 0);
-  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(bs, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 32 }), MAT.steel);
-  blade.position.set(0, 0.06, -0.004); sw.add(blade);
-  sw.add(taper([[-0.07, 0.05, 0], [0, 0.04, 0], [0.07, 0.05, 0]], 0.012, 0.012, S.trim, 12, 8));
-  sw.add(cyl(0.016, 0.016, 0.11, S.trim, 0, -0.01, 0, 12));
-  sw.add(sph(0.026, S.gem, 0, -0.08, 0));
-  sw.position.set(0.3, 0.52, -0.06); sw.rotation.z = -0.12;
-  g.add(sw);
-  arm(g, SKIN.rakshasa, [0.2, 0.8, 0], [0.3, 0.6, -0.06], 0.05);
-  arm(g, SKIN.rakshasa, [-0.2, 0.8, 0], [-0.27, 0.58, -0.05], 0.05);
+  const bs = new THREE.Shape(); bs.moveTo(0.012, 0); bs.quadraticCurveTo(0.1, 0.3, 0.03, 0.6); bs.quadraticCurveTo(0.02, 0.34, -0.025, 0); bs.lineTo(0.012, 0);
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(bs, { depth: 0.006, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 4, curveSegments: 32 }), MAT.steel);
+  blade.position.set(0, 0.06, -0.003); sw.add(blade);
+  sw.add(taper([[-0.06, 0.05, 0], [0, 0.04, 0], [0.06, 0.05, 0]], 0.011, 0.011, S.trim, 12, 8));
+  sw.add(cyl(0.014, 0.014, 0.1, S.trim, 0, -0.01, 0, 12));
+  sw.add(sph(0.022, S.gem, 0, -0.075, 0));
+  sw.position.set(0.3, 0.56, -0.07); sw.rotation.z = -0.12; f.add(sw);
+  limb(f, SKIN.rakshasa, [[0.19, 0.77, 0], [0.28, 0.66, -0.02], [0.3, 0.56, -0.07]], 0.038, S.trim);
+  limb(f, SKIN.rakshasa, [[-0.19, 0.77, 0], [-0.26, 0.64, 0], [-0.24, 0.53, -0.05]], 0.038, S.trim);
   return g;
 }
 const BUILD = {
-  w: { p: makeVanara, r: makeGopuram, n: (S) => makeAshva(S, false), b: makeGaja, q: makeHanuman, k: makeRama },
-  b: { p: makeRakshasa, r: makeLankaFort, n: (S) => makeAshva(S, true), b: makeGaja, q: makeIndrajit, k: makeRavana },
+  w: { p: makeVanara, r: makeMandir, n: makeHanuman, b: makeLakshmana, q: makeSita, k: makeRama },
+  b: { p: makeRakshasa, r: makeLankaFort, n: makeKumbhakarna, b: makeIndrajit, q: makeMandodari, k: makeRavana },
 };
 const templates = {};
 function pieceMesh(color, type) {
@@ -1509,39 +1534,6 @@ function burst(pos, color, big) {
 /* =====================================================================
    THE STORY: captions, Hanuman's fire, Rama's arrows
    ===================================================================== */
-let sagaT;
-function saga(dev, text) {
-  const el = $('saga'); if (!el) return;
-  el.innerHTML = `<div class="dev">${esc(dev)}</div><div class="en">${esc(text)}</div>`;
-  el.classList.add('show'); clearTimeout(sagaT); sagaT = setTimeout(() => el.classList.remove('show'), 3200);
-}
-const CAPTURE_LINES = {
-  w: {
-    q: ['लङ्का दहन', 'Hanuman sets Lanka ablaze!'],
-    k: ['कोदण्ड', "Rama's arrow finds its mark"],
-    p: ['वानर सेना', 'The Vanara army surges forward'],
-    n: ['अश्व', 'The horses of Ayodhya trample the foe'],
-    b: ['गज', 'The royal elephant crushes the enemy line'],
-    r: ['गोपुरम्', 'The temple tower stands firm and strikes'],
-  },
-  b: {
-    q: ['नागपाश', "Indrajit's serpent-arrows bind the foe"],
-    k: ['चन्द्रहास', "Ravana's moon-sword Chandrahas strikes"],
-    p: ['राक्षस', 'The Rakshasa horde attacks'],
-    n: ['अश्व', 'The demon steeds of Lanka charge'],
-    b: ['गज', 'The war elephants of Lanka break through'],
-    r: ['लङ्का दुर्ग', 'Fire rains from the towers of Lanka'],
-  },
-};
-function storyFor(mv) {
-  const them = mv.color === 'w' ? 'b' : 'w';
-  if (mv.captured === 'q') return them === 'b' ? ['इन्द्रजित् वध', 'Indrajit has fallen, as Lakshmana once slew him'] : ['हनुमान', 'Hanuman is struck down! The Vanaras cry out'];
-  if (mv.promotion) return mv.color === 'w' ? ['रामकृपा', `A Vanara rises as ${CAST.w[mv.promotion][0]}, blessed by Rama`] : ['वरदान', `A Rakshasa gains Ravana's boon and becomes ${CAST.b[mv.promotion][0]}`];
-  if (game.inCheck()) return mv.color === 'w' ? ['रावण', 'Rama draws the Kodanda: Ravana is in check!'] : ['दशानन', "Ravana's ten heads roar: Rama is in check!"];
-  if (mv.captured) return CAPTURE_LINES[mv.color][mv.piece];
-  if (mv.flags.includes('k') || mv.flags.includes('q')) return mv.color === 'w' ? ['अयोध्या', 'Rama withdraws behind the Gopuram'] : ['लङ्का', 'Ravana retreats into his golden fortress'];
-  return null;
-}
 /* Hanuman's burning tail: flames leap from the captured square */
 function fireBurst(pos) {
   const parts = [];
@@ -1793,7 +1785,7 @@ function startGame(mode, opts = {}) {
   flyCamera(S.view, !opts.quiet || opts.intro);
   updateHUD();
   closeModal();
-  if (!opts.quiet) { sfx.conch(); setTimeout(() => S.screen === 'game' && !game.history().length && saga('युद्ध आरम्भ', 'The armies gather on the shores of Lanka. Let the battle begin!'), 600); }
+  if (!opts.quiet) sfx.conch();
   if (mode === 'bot' && game.turn() !== S.human) setTimeout(botTurn, 900);
 }
 
@@ -1818,8 +1810,7 @@ async function playMove(input, fromRemote = false) {
     const k = pieceAt[findKing(game.turn())], att = pieceAt[mv.to];
     if (k && att) shootArrow(att.position, k.position, mv.color);
   }
-  if (mv.captured && mv.color === 'w' && mv.piece === 'q') fireBurst(sqPos(mv.to));
-  const st = storyFor(mv); if (st && !result) saga(st[0], st[1]);
+  if (mv.captured && mv.color === 'w' && mv.piece === 'n') fireBurst(sqPos(mv.to));
   updateHUD();
   if (result) setTimeout(() => { if (myGen === gen) endGame(result); }, 450);
   else if (S.mode === 'bot' && game.turn() !== S.human) botTurn();
@@ -1940,9 +1931,9 @@ function updateTag() {
   const { color, type } = m.userData;
   if (el.dataset.k !== color + type) {
     el.dataset.k = color + type;
-    el.innerHTML = `<div class="dev">${DEVN[color][type]}</div><div class="en">${CAST[color][type][0].toUpperCase()}</div><div class="role">${CAST[color][type][1].split(' · ')[1]}</div>`;
+    el.innerHTML = `<span class="dev">${DEVN[color][type]}</span> <span class="en">${CAST[color][type][0]}</span>`;
   }
-  _tp.copy(m.position); _tp.y += type === 'k' ? 1.95 : type === 'q' ? 1.7 : 1.25; _tp.project(camera);
+  _tp.copy(m.position); _tp.y += type === 'k' ? 1.9 : type === 'q' ? 1.55 : type === 'p' ? 0.95 : 1.4; _tp.project(camera);
   el.style.left = ((_tp.x + 1) / 2) * innerWidth + 'px'; el.style.top = ((1 - _tp.y) / 2) * innerHeight + 'px';
   el.classList.toggle('show', _tp.z < 1);
 }
@@ -2044,7 +2035,6 @@ function updateHUD() {
     const isMe = S.mode !== 'local' && c === myColor();
     const dot = online && !isMe ? `<span class="dot ${S.online && S.online.peer ? 'on' : ''}" title="${S.online && S.online.peer ? 'Connected' : 'Not connected'}"></span>` : '';
     return `${emblem(c, 'em')}<div class="info"><div class="nm">${esc(S.names[c] || SIDE[c])}${isMe && S.names[c] !== 'You' ? ' <span style="color:var(--muted);font-weight:500">(you)</span>' : ''}${dot}</div>
-      <div class="sd">${SIDE[c]} · ${c === 'w' ? 'Rama' : 'Ravana'}</div>
       <div class="caps"><span class="${c === 'w' ? 'cap-b' : 'cap-w'}">${sorted.map((t) => GLYPH[t]).join('')}</span>${adv > 0 ? `<span class="adv">+${adv}</span>` : ''}</div></div>`;
   };
   $('cardTop').innerHTML = card(top); $('cardBottom').innerHTML = card(bottom);
@@ -2063,7 +2053,7 @@ function updateHUD() {
     const who = turn === 'w' ? 'Ayodhya' : 'Lanka';
     if (S.mode === 'local') t = turn === 'w' ? "Rama's army to move" : "Ravana's army to move";
     else t = turn === myColor() ? 'Your move' : `${(S.names[turn] || who).split(' ·')[0]} to move`;
-    s = game.inCheck() ? `${turn === 'w' ? 'Rama' : 'Ravana'} is in check!` : S.botThinking ? `${S.names[turn].split(' ·')[0]} is thinking…` : online && S.online && !S.online.peer ? 'Opponent disconnected, waiting for them to return…' : `${ARMY[turn]}`;
+    s = game.inCheck() ? `${turn === 'w' ? 'Rama' : 'Ravana'} is in check!` : S.botThinking ? 'thinking…' : online && S.online && !S.online.peer ? 'Opponent disconnected…' : '';
   }
   $('turnText').textContent = t; $('subText').textContent = s;
 
@@ -2114,16 +2104,14 @@ function renderMenu(view) {
       <div class="title-dev">युद्ध</div>
       <div class="subtitle">The Chess of the Ramayana</div>
       <div class="divider">✦</div>
-      <p class="shloka">रामो विग्रहवान् धर्मः</p>
-      <p class="verse" style="margin-top:2px">"Rama is dharma embodied." (Valmiki Ramayana)</p>
-      <p class="verse">Cross Ram Setu with the Vanara Sena, or defend golden Lanka with Ravana's Rakshasa host.</p>
+      <p class="shloka">॥ श्री राम जय राम ॥</p>
       ${nameField()}
       <div class="modes">
-        <button class="mode" id="goBot"><span class="ic">♞</span><span><b>Battle a Bot</b><span>Three bots, from the student to the great charioteer</span></span></button>
-        <button class="mode" id="goOnline"><span class="ic">⚔</span><span><b>Play Online</b><span>Create a room and share the code with a friend</span></span></button>
-        <button class="mode" id="goLocal"><span class="ic">♚</span><span><b>Two Players, One Screen</b><span>Pass and play on this device</span></span></button>
+        <button class="mode" id="goBot"><span class="ic">♞</span><span><b>Play the Computer</b><span>Easy, medium or hard</span></span></button>
+        <button class="mode" id="goOnline"><span class="ic">⚔</span><span><b>Play a Friend Online</b><span>Share a 4-letter room code</span></span></button>
+        <button class="mode" id="goLocal"><span class="ic">♚</span><span><b>Two Players, One Screen</b><span>Take turns on this device</span></span></button>
       </div>
-      <div class="row" style="margin-top:14px"><button class="btn ghost small" id="goLegend">Who's who on the board</button></div>`;
+      <div class="row" style="margin-top:14px"><button class="btn ghost small" id="goLegend">Meet the pieces</button></div>`;
     bindName();
     $('goBot').onclick = () => { sfx.click(); renderMenu('bot'); };
     $('goOnline').onclick = () => { sfx.click(); renderMenu('online'); };
@@ -2166,11 +2154,10 @@ function renderMenu(view) {
   }
 }
 function showLegend() {
-  const row = (t) => `<div class="g"><span class="cap-w">${GLYPH[t]}</span></div><div><b>${CAST.w[t][0]} <span class="dev" style="display:inline;color:var(--gold2)">${DEVN.w[t]}</span></b><span>${CAST.w[t][1]}</span></div><div><b>${CAST.b[t][0]} <span class="dev" style="display:inline;color:var(--gold2)">${DEVN.b[t]}</span></b><span>${CAST.b[t][1]}</span></div>`;
-  openModal(`<div class="result-title gold-text" style="font-size:28px">Who's who</div>
-    <p class="note">Ayodhya (ivory and gold) always moves first. Lanka plays in obsidian and gold.</p>
-    <div class="legend"><div class="h"></div><div class="h">AYODHYA</div><div class="h">LANKA</div>${['k', 'q', 'r', 'b', 'n', 'p'].map(row).join('')}</div>
-    <div class="row"><button class="btn gold" id="mOk">Understood</button></div>`);
+  const row = (t) => `<div class="g"><span class="cap-w">${GLYPH[t]}</span></div><div><b>${CAST.w[t][0]}</b><span class="dev">${DEVN.w[t]}</span></div><div><b>${CAST.b[t][0]}</b><span class="dev">${DEVN.b[t]}</span></div>`;
+  openModal(`<div class="result-title gold-text" style="font-size:28px">The pieces</div>
+    <div class="legend"><div class="h"></div><div class="h">AYODHYA</div><div class="h">LANKA</div>${['k', 'q', 'b', 'n', 'r', 'p'].map(row).join('')}</div>
+    <div class="row"><button class="btn gold" id="mOk">Back</button></div>`);
   $('mOk').onclick = closeModal;
 }
 
@@ -2360,7 +2347,6 @@ $('btnFlip').onclick = flip;
 $('btnUndo').onclick = undo;
 $('btnResign').onclick = resign;
 $('btnRematch').onclick = rematch;
-$('btnLegend').onclick = showLegend;
 $('btnMoves').onclick = () => $('movesPanel').classList.toggle('open');
 $('btnSound').onclick = () => { soundOn = !soundOn; store.set('sound', soundOn ? '1' : '0'); updateHUD(); if (soundOn) sfx.click(); };
 
@@ -2495,7 +2481,7 @@ rebuildPieces();
   if (TEST === 'bot') startGame('bot', { human: params.get('side') || 'w', level: params.get('level') || 'medium', moves: (params.get('moves') || '').split(',').filter(Boolean) });
   if (TEST === 'local') startGame('local', { moves: (params.get('moves') || '').split(',').filter(Boolean) });
   if (params.get('select')) setTimeout(() => onSquare(params.get('select')), 1600);
-  if (params.get('view')) setTimeout(() => { camFly = null; attract = false; const [x, y, z, tx = 0, ty = 0.4, tz = 0] = params.get('view').split(',').map(Number); camera.position.set(x, y, z); controls.target.set(tx, ty, tz); controls.update(); }, 1500);
+  if (params.get('view')) setTimeout(() => { camFly = null; attract = false; const [x, y, z, tx = 0, ty = 0.4, tz = 0] = params.get('view').split(',').map(Number); controls.minDistance = 0.5; controls.minPolarAngle = 0; camera.position.set(x, y, z); controls.target.set(tx, ty, tz); controls.update(); }, 1500);
   if (params.get('legend')) showLegend();
   if (params.get('bloom')) bloom.strength = +params.get('bloom');
   if (params.get('tier')) setTier(+params.get('tier'));
